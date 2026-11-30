@@ -28,6 +28,11 @@ download.
   <img src="assets/screens/overview.jpg" width="49%" alt="Overview screen">
 </p>
 
+<sub>Real screenshots, taken with a real Lexus IS300 file loaded. The scrambled
+patches are specific values that would help someone reverse-engineer the file
+format - that's a property of these screenshots for software protection, not of
+the app. CUWEditor itself shows everything in plain numbers.</sub>
+
 <br>
 
 ## What it does
