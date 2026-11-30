@@ -28,6 +28,34 @@
     color: var(--green); opacity: 0; transition: opacity 0.25s; pointer-events: none; z-index: 10;
   }
   #toast.show { opacity: 1; }
+
+  .appwin {
+    border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--panel-border);
+    background: var(--panel-fill); transition: inset 0.15s;
+  }
+  .appwin.maximized { position: fixed; inset: 14px; z-index: 50; overflow: auto; }
+  .appwin-title {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--glass-fill);
+    border-bottom: 1px solid var(--glass-border); backdrop-filter: blur(12px); user-select: none;
+  }
+  .appwin-icon { width: 18px; height: 18px; border-radius: 4px; display: block; }
+  .appwin-name { font-family: var(--font-semi); font-size: 13px; color: var(--ink); flex: 1; }
+  .appwin-ctl { display: flex; gap: 6px; }
+  .appwin-btn {
+    width: 26px; height: 22px; border-radius: 6px; border: 1px solid var(--panel-border);
+    background: var(--well-fill); color: var(--faint); font-size: 12px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .appwin-btn:hover { background: var(--well-border); color: var(--ink); }
+  .appwin-close:hover { background: var(--red); color: #fff; border-color: var(--red); }
+  .appwin-menu {
+    display: flex; gap: 16px; padding: 6px 14px; font-size: 12.5px; color: var(--faint);
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .appwin-menu span { cursor: default; }
+  .appwin-menu span:hover { color: var(--ink); }
+  .appwin-body { padding: 18px; }
+  .appwin.minimized .appwin-menu, .appwin.minimized .appwin-body { display: none; }
 </style>
 </head>
 <body>
@@ -40,7 +68,6 @@
     <nav class="nav">
       <a href="index.html">Home</a>
       <a href="how-to.html">How to use</a>
-      <a href="showcase.html">Showcase</a>
       <a href="sandbox.html" class="active">Try it</a>
       <a href="roadmap.html">Roadmap</a>
       <a href="terms.html">Terms</a>
@@ -52,7 +79,7 @@
 
 <main class="wrap">
   <div class="card">
-    <h1>Try it - sandbox demo</h1>
+    <h1>Try it - every screen, live</h1>
     <p class="mute">A simulated look-alike of the real editor, loaded with one fake sample file. Nothing here is a real calibration - every name, number, and address below is made up for this demo.</p>
     <div class="note amber">
       This is a mock, not the real app. There is no file picker and no export here on purpose -
@@ -61,118 +88,174 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="tabrow">
-      <button class="btn primary" data-tab="overview">Overview</button>
-      <button class="btn" data-tab="details">Details</button>
-      <button class="btn" data-tab="hex">Hex</button>
-      <button class="btn" data-tab="tables">Tables</button>
-      <button class="btn" data-tab="presets">Presets</button>
-      <button class="btn" data-tab="dtc">DTCs</button>
-      <button class="btn" data-tab="changes">Changes</button>
-    </div>
-
-    <div class="pane active" id="pane-overview">
-      <div class="note green" style="margin-top:0;">Loaded: DEMO-SAMPLE.cuw (sample file, not a real calibration)</div>
-      <div class="panel">
-        <div class="kv"><span class="k">Vehicle</span><span class="v">IS300 SEDAN (DEMO)</span></div>
-        <div class="kv"><span class="k">Engine</span><span class="v">2JZ-GE (DEMO)</span></div>
-        <div class="kv"><span class="k">File date</span><span class="v">2026-01-01</span></div>
-        <div class="kv"><span class="k">CAL ID (CPU01 / CPU02)</span><span class="v">99999900 / 99999901</span></div>
-        <div class="kv"><span class="k">ECU type</span><span class="v">DEMO 32B 000K</span></div>
-        <div class="kv"><span class="k">Known file?</span><span class="v">No match - this is sandbox sample data</span></div>
-      </div>
-    </div>
-
-    <div class="pane" id="pane-details">
-      <div class="grid2">
-        <div class="panel">
-          <div class="sect" style="margin-top:0;">CPU01 (demo)</div>
-          <div class="kv"><span class="k">Image name</span><span class="v">DEMO01.xx</span></div>
-          <div class="kv"><span class="k">New CAL ID</span><span class="v">99999900</span></div>
-          <div class="kv"><span class="k">Image size</span><span class="v">0 bytes (demo)</span></div>
-          <div class="kv"><span class="k">ECU part number</span><span class="v">00000-00000</span></div>
-          <div class="kv"><span class="k">Checksum</span><span class="v" style="color:var(--green);">OK 0xDEAD, expected 0xDEAD (demo)</span></div>
-        </div>
-        <div class="panel">
-          <div class="sect" style="margin-top:0;">CPU02 (demo)</div>
-          <div class="kv"><span class="k">Image name</span><span class="v">DEMO02.xx</span></div>
-          <div class="kv"><span class="k">New CAL ID</span><span class="v">99999901</span></div>
-          <div class="kv"><span class="k">Image size</span><span class="v">0 bytes (demo)</span></div>
-          <div class="kv"><span class="k">ECU part number</span><span class="v">00000-00001</span></div>
-          <div class="kv"><span class="k">Checksum</span><span class="v" style="color:var(--green);">OK 0xDEAD, expected 0xDEAD (demo)</span></div>
+  <div class="card" style="padding:0; overflow:hidden;">
+    <div class="appwin" id="appwin">
+      <div class="appwin-title" id="appwin-title">
+        <img class="appwin-icon" src="assets/icon-64.png" alt="">
+        <span class="appwin-name">CUWEditor - DEMO-SAMPLE.cuw (sandbox)</span>
+        <div class="appwin-ctl">
+          <button class="appwin-btn" id="appwin-min" title="Minimize">&#x2013;</button>
+          <button class="appwin-btn" id="appwin-max" title="Maximize">&#x25A1;</button>
+          <button class="appwin-btn appwin-close" id="appwin-close" title="Close">&#x2715;</button>
         </div>
       </div>
-      <p class="mute">In the real app this screen also lets you bump the CAL ID for a repeat test flash. Disabled here - sandbox only.</p>
-    </div>
+      <div class="appwin-menu">
+        <span>File</span><span>Edit</span><span>View</span><span>Help</span>
+      </div>
+      <div class="appwin-body">
+        <div class="tabrow">
+          <button class="btn primary" data-tab="overview">Overview</button>
+          <button class="btn" data-tab="details">Details</button>
+          <button class="btn" data-tab="hex">Hex</button>
+          <button class="btn" data-tab="tables">Tables</button>
+          <button class="btn" data-tab="presets">Presets</button>
+          <button class="btn" data-tab="dtc">DTCs</button>
+          <button class="btn" data-tab="changes">Changes</button>
+        </div>
 
-    <div class="pane" id="pane-hex">
-      <div class="well hexgrid" id="hexdump"></div>
-      <p class="mute">Placeholder bytes, generated for this demo. The real Hex tab shows your actual file with a live inspector, find, and marks.</p>
-    </div>
+        <div class="pane active" id="pane-overview">
+          <div class="note green" style="margin-top:0;">Loaded: DEMO-SAMPLE.cuw (sample file, not a real calibration)</div>
+          <div class="panel">
+            <div class="kv"><span class="k">Vehicle</span><span class="v">IS300 SEDAN (DEMO)</span></div>
+            <div class="kv"><span class="k">Engine</span><span class="v">2JZ-GE (DEMO)</span></div>
+            <div class="kv"><span class="k">File date</span><span class="v">2026-01-01</span></div>
+            <div class="kv"><span class="k">CAL ID (CPU01 / CPU02)</span><span class="v">99999900 / 99999901</span></div>
+            <div class="kv"><span class="k">ECU type</span><span class="v">DEMO 32B 000K</span></div>
+            <div class="kv"><span class="k">Known file?</span><span class="v">No match - this is sandbox sample data</span></div>
+          </div>
+        </div>
 
-    <div class="pane" id="pane-tables">
-      <div class="panel">
-        <div class="sect" style="margin-top:0;">Demo Table A - sample curve (fake)</div>
-        <table class="demo">
-          <tr><th>RPM</th><td>1000</td><td>2000</td><td>3000</td><td>4000</td><td>5000</td></tr>
-          <tr><th>Value</th>
-            <td><input value="10"></td><td><input value="20"></td><td><input value="30"></td>
-            <td><input value="40"></td><td><input value="50"></td>
-          </tr>
-        </table>
-      </div>
-      <div class="panel">
-        <div class="sect" style="margin-top:0;">Demo Table B - sample map (fake)</div>
-        <table class="demo">
-          <tr><th></th><td>0</td><td>25</td><td>50</td><td>75</td></tr>
-          <tr><th>Row 1</th><td><input value="100"></td><td><input value="110"></td><td><input value="120"></td><td><input value="130"></td></tr>
-          <tr><th>Row 2</th><td><input value="200"></td><td><input value="210"></td><td><input value="220"></td><td><input value="230"></td></tr>
-        </table>
-      </div>
-      <p class="mute">Edits here don't go anywhere - try typing a new number, nothing is saved or exported. The real Tables tab also has heatmap and 2D/3D graph views for every table.</p>
-    </div>
+        <div class="pane" id="pane-details">
+          <div class="grid2">
+            <div class="panel">
+              <div class="sect" style="margin-top:0;">CPU01 (demo)</div>
+              <div class="kv"><span class="k">Image name</span><span class="v">DEMO01.xx</span></div>
+              <div class="kv"><span class="k">New CAL ID</span><span class="v">99999900</span></div>
+              <div class="kv"><span class="k">Image size</span><span class="v">0 bytes (demo)</span></div>
+              <div class="kv"><span class="k">ECU part number</span><span class="v">00000-00000</span></div>
+              <div class="kv"><span class="k">Checksum</span><span class="v" style="color:var(--green);">OK 0xDEAD, expected 0xDEAD (demo)</span></div>
+            </div>
+            <div class="panel">
+              <div class="sect" style="margin-top:0;">CPU02 (demo)</div>
+              <div class="kv"><span class="k">Image name</span><span class="v">DEMO02.xx</span></div>
+              <div class="kv"><span class="k">New CAL ID</span><span class="v">99999901</span></div>
+              <div class="kv"><span class="k">Image size</span><span class="v">0 bytes (demo)</span></div>
+              <div class="kv"><span class="k">ECU part number</span><span class="v">00000-00001</span></div>
+              <div class="kv"><span class="k">Checksum</span><span class="v" style="color:var(--green);">OK 0xDEAD, expected 0xDEAD (demo)</span></div>
+            </div>
+          </div>
+          <p class="mute">In the real app this screen also lets you bump the CAL ID for a repeat test flash. Disabled here - sandbox only.</p>
+        </div>
 
-    <div class="pane" id="pane-presets">
-      <div class="panel">
-        <span class="tier stable">STABLE</span>
-        <h3 style="margin:4px 0 6px;">Demo preset - sample bump</h3>
-        <p class="mute" style="margin:0 0 10px;">A made-up example of a confirmed, well-understood tune: Demo Table A, row 1 -&gt; 60.</p>
-        <button class="btn primary" onclick="toast('Sandbox demo - nothing applied')">Apply now</button>
-      </div>
-      <div class="panel">
-        <span class="tier experimental">EXPERIMENTAL</span>
-        <h3 style="margin:4px 0 6px;">Demo preset - sample starting point</h3>
-        <p class="mute" style="margin:0 0 10px;">A made-up example of a starting-point tune, not a validated one: Demo Table B, row 2 -&gt; 250.</p>
-        <button class="btn primary" onclick="toast('Sandbox demo - nothing applied')">Apply now</button>
-      </div>
-      <p class="mute">The real Presets tab ships 12 built-in tunes with plain-language descriptions - see the <a href="showcase.html">Showcase</a> page.</p>
-    </div>
+        <div class="pane" id="pane-hex">
+          <div class="well hexgrid" id="hexdump"></div>
+          <p class="mute">Placeholder bytes, generated for this demo. The real Hex tab shows your actual file with a live inspector, find, and marks.</p>
+        </div>
 
-    <div class="pane" id="pane-dtc">
-      <div class="panel">
-        <table class="demo">
-          <tr><th>Code</th><th>Name</th><th>Status</th></tr>
-          <tr><td>P0100</td><td>Mass or Volume Air Flow Circuit</td><td>Enabled</td></tr>
-          <tr><td>P0101</td><td>Mass or Volume Air Flow Circuit Range/Performance</td><td>Enabled</td></tr>
-          <tr><td>P0116</td><td>Engine Coolant Temperature Sensor 1 Circuit Range/Performance</td><td>Enabled</td></tr>
-          <tr><td>P0300</td><td>Random/Multiple Cylinder Misfire Detected</td><td>Enabled</td></tr>
-          <tr><td>P0700</td><td>Transmission Control System Malfunction</td><td>Enabled</td></tr>
-        </table>
-      </div>
-      <p class="mute">Standard SAE codes shown for illustration only - this sandbox has no addresses or real decoded fault table behind it. The real DTC tab lists every code actually found in your file and lets you selectively disable non-emissions ones, behind a developer unlock. Emissions-monitor codes can't be disabled at all - see <a href="terms.html">Terms</a>.</p>
-    </div>
+        <div class="pane" id="pane-tables">
+          <div class="panel">
+            <div class="sect" style="margin-top:0;">Demo Table A - sample curve (fake)</div>
+            <table class="demo">
+              <tr><th>RPM</th><td>1000</td><td>2000</td><td>3000</td><td>4000</td><td>5000</td></tr>
+              <tr><th>Value</th>
+                <td><input value="10"></td><td><input value="20"></td><td><input value="30"></td>
+                <td><input value="40"></td><td><input value="50"></td>
+              </tr>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="sect" style="margin-top:0;">Demo Table B - sample map (fake)</div>
+            <table class="demo">
+              <tr><th></th><td>0</td><td>25</td><td>50</td><td>75</td></tr>
+              <tr><th>Row 1</th><td><input value="100"></td><td><input value="110"></td><td><input value="120"></td><td><input value="130"></td></tr>
+              <tr><th>Row 2</th><td><input value="200"></td><td><input value="210"></td><td><input value="220"></td><td><input value="230"></td></tr>
+            </table>
+          </div>
+          <p class="mute">Edits here don't go anywhere - try typing a new number, nothing is saved or exported. The real Tables tab also has heatmap and 2D/3D graph views for every table.</p>
+        </div>
 
-    <div class="pane" id="pane-changes">
-      <div class="note green">Applied "Demo preset - sample bump": 1 table(s) edited, 1 cell(s) changed. (sandbox - not real)</div>
-      <div class="panel">
-        <div class="sect" style="margin-top:0;">By table (demo)</div>
-        <table class="demo">
-          <tr><th>Table</th><th>Cell</th><th>Old</th><th>New</th></tr>
-          <tr><td>Demo Table A</td><td>row 0, col 1</td><td>20</td><td>60</td></tr>
-        </table>
+        <div class="pane" id="pane-presets">
+          <div class="panel">
+            <span class="tier stable">STABLE</span>
+            <h3 style="margin:4px 0 6px;">Demo preset - sample bump</h3>
+            <p class="mute" style="margin:0 0 10px;">A made-up example of a confirmed, well-understood tune: Demo Table A, row 1 -&gt; 60.</p>
+            <button class="btn primary" onclick="toast('Sandbox demo - nothing applied')">Apply now</button>
+          </div>
+          <div class="panel">
+            <span class="tier experimental">EXPERIMENTAL</span>
+            <h3 style="margin:4px 0 6px;">Demo preset - sample starting point</h3>
+            <p class="mute" style="margin:0 0 10px;">A made-up example of a starting-point tune, not a validated one: Demo Table B, row 2 -&gt; 250.</p>
+            <button class="btn primary" onclick="toast('Sandbox demo - nothing applied')">Apply now</button>
+          </div>
+          <p class="mute">The real Presets tab ships 12 built-in tunes with plain-language descriptions - see the <a href="#features">full feature list</a> below.</p>
+        </div>
+
+        <div class="pane" id="pane-dtc">
+          <div class="panel">
+            <table class="demo">
+              <tr><th>Code</th><th>Name</th><th>Status</th></tr>
+              <tr><td>P0100</td><td>Mass or Volume Air Flow Circuit</td><td>Enabled</td></tr>
+              <tr><td>P0101</td><td>Mass or Volume Air Flow Circuit Range/Performance</td><td>Enabled</td></tr>
+              <tr><td>P0116</td><td>Engine Coolant Temperature Sensor 1 Circuit Range/Performance</td><td>Enabled</td></tr>
+              <tr><td>P0300</td><td>Random/Multiple Cylinder Misfire Detected</td><td>Enabled</td></tr>
+              <tr><td>P0700</td><td>Transmission Control System Malfunction</td><td>Enabled</td></tr>
+            </table>
+          </div>
+          <p class="mute">Standard SAE codes shown for illustration only - this sandbox has no addresses or real decoded fault table behind it. The real DTC tab lists every code actually found in your file and lets you selectively disable non-emissions ones, behind a developer unlock. Emissions-monitor codes can't be disabled at all - see <a href="terms.html">Terms</a>.</p>
+        </div>
+
+        <div class="pane" id="pane-changes">
+          <div class="note green">Applied "Demo preset - sample bump": 1 table(s) edited, 1 cell(s) changed. (sandbox - not real)</div>
+          <div class="panel">
+            <div class="sect" style="margin-top:0;">By table (demo)</div>
+            <table class="demo">
+              <tr><th>Table</th><th>Cell</th><th>Old</th><th>New</th></tr>
+              <tr><td>Demo Table A</td><td>row 0, col 1</td><td>20</td><td>60</td></tr>
+            </table>
+          </div>
+          <p class="mute">The real Changes tab compares every cell against your original file (or one you pick), by table or as raw bytes.</p>
+        </div>
       </div>
-      <p class="mute">The real Changes tab compares every cell against your original file (or one you pick), by table or as raw bytes.</p>
+    </div>
+  </div>
+
+  <div class="card" id="features">
+    <h2>Full feature list</h2>
+    <div class="grid2">
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">File &amp; format</div>
+        <ul>
+          <li>Opens real Toyota/Lexus <code>.cuw</code> calibration containers</li>
+          <li>Both CPU01 and CPU02 images, side by side</li>
+          <li>Checksum status and automatic rebalancing on export</li>
+          <li>CAL ID tools, including a test-flash CAL ID bump</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">Tables</div>
+        <ul>
+          <li>Confirmed, named tables for the Lexus IS300 (2JZ-GE)</li>
+          <li>Auto table finder + library matcher for any Gen 1 Denso ECU file</li>
+          <li>Value grids, heatmaps, and 2D/3D graphs</li>
+          <li>Undo/redo</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">Presets</div>
+        <ul>
+          <li>12 built-in tunes, STABLE / EXPERIMENTAL tiers</li>
+          <li>Peak spark-advance clamp for turbo/boosted builds</li>
+          <li>Apply a single tune or a selected bundle in one click</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">DTCs &amp; diffing</div>
+        <ul>
+          <li>View and selectively disable non-emissions DTCs, developer-unlock gated</li>
+          <li>Emissions-monitor codes are never editable</li>
+          <li>Changes tab: by-table diff or raw byte diff against the original</li>
+        </ul>
+      </div>
     </div>
   </div>
 </main>
@@ -193,12 +276,6 @@
     document.getElementById('pane-' + name).classList.add('active');
   }
   tabs.forEach(btn => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('tab')) selectTab(params.get('tab'));
-  if (params.get('embed')) {
-    document.querySelector('.topbar').style.display = 'none';
-    document.querySelector('main.wrap').firstElementChild.style.display = 'none';
-  }
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -206,6 +283,20 @@
     t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 1800);
   }
+
+  const appwin = document.getElementById('appwin');
+  document.getElementById('appwin-min').addEventListener('click', () => {
+    appwin.classList.toggle('minimized');
+  });
+  document.getElementById('appwin-max').addEventListener('click', () => {
+    appwin.classList.toggle('maximized');
+  });
+  document.getElementById('appwin-close').addEventListener('click', () => {
+    toast("This is a demo window - there's nothing to close");
+  });
+  document.getElementById('appwin-title').addEventListener('dblclick', () => {
+    appwin.classList.toggle('maximized');
+  });
 
   const bytes = [];
   for (let i = 0; i < 160; i++) bytes.push(((i * 37 + 13) % 256).toString(16).padStart(2, '0').toUpperCase());
