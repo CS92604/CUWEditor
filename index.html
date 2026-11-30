@@ -3,9 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CUWEditor</title>
+<title>CUWEditor - IS300 & 2JZ-GE Tuning Software (Toyota .cuw Calibration Editor)</title>
+<meta name="description" content="CUWEditor edits the stock Gen 1 Denso ECU on an IS300 or any 2JZ - fuel, ignition, VVT, rev limit, and DTC tables in a real .cuw file. No standalone ECU, no dyno shop. $50 one-time, confirmed on real IS300s.">
+<link rel="canonical" href="https://cs92604.github.io/CUWEditor/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CUWEditor">
+<meta property="og:title" content="CUWEditor - IS300 & 2JZ-GE Tuning Software (Toyota .cuw Calibration Editor)">
+<meta property="og:description" content="Edit your IS300 or 2JZ's stock Denso ECU directly - fuel, ignition, VVT, rev limit, DTC tables - from a real .cuw file. No standalone ECU required.">
+<meta property="og:url" content="https://cs92604.github.io/CUWEditor/">
+<meta property="og:image" content="https://cs92604.github.io/CUWEditor/assets/screens/overview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CUWEditor - IS300 & 2JZ-GE Tuning Software">
+<meta name="twitter:description" content="Edit your IS300 or 2JZ's stock Denso ECU directly - no standalone ECU required.">
+<meta name="twitter:image" content="https://cs92604.github.io/CUWEditor/assets/screens/overview.jpg">
+<meta name="theme-color" content="#2563eb">
 <link rel="icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="css/theme.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CUWEditor",
+  "operatingSystem": "Windows",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "A table editor for Toyota's own .cuw calibration files. Edits fuel, ignition, VVT, rev limit, and DTC tables in a Gen 1 Denso ECU - confirmed on the Lexus IS300 (2JZ-GE).",
+  "url": "https://cs92604.github.io/CUWEditor/",
+  "offers": {
+    "@type": "Offer",
+    "price": "50",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need a standalone ECU to tune a 2JZ-GE or IS300?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The factory Gen 1 Denso ECU in a 2JZ-GE or IS300 already has editable fuel, ignition, VVT, rev limit, and DTC tables inside its .cuw calibration file. CUWEditor opens and edits that stock file directly, so you can experiment with your own tune without buying a standalone ECU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you tune a 2JZ-GE or IS300 without a standalone ECU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pull your car's current .cuw calibration file from Toyota TIS using Techstream, open it in CUWEditor to edit the fuel, ignition, VVT, and rev limit tables (or apply a built-in preset), export the edited .cuw, then flash it back with Toyota's own Calibration Update Wizard - the same tool used for a stock calibration update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to tune an IS300 or 2JZ-GE's stock ECU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CUWEditor itself is $50 one-time per car. You'll also need a Toyota TIS subscription (around $30 for a 2-day pass) to pull your calibration file, and a J2534 cable such as a Tactrix OpenPort 2.0 to flash it back - well under the cost of a standalone ECU."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is CUWEditor a 2JZ standalone ECU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CUWEditor is not a standalone ECU or engine management system - it's a desktop editor for the factory Denso ECU's own .cuw calibration file. It edits your car's existing stock ECU tables instead of replacing the ECU."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <canvas class="bg" id="bg" width="96" height="60"></canvas>
@@ -131,6 +200,27 @@
       Toyota or Lexus this app doesn't fully support yet? Submit it and I'll build support for it.
       See <a href="how-to.html">How to use</a> for what a usable submission needs.
     </div>
+  </div>
+
+  <div class="card">
+    <h2>FAQ: tuning a 2JZ-GE or IS300 without a standalone ECU</h2>
+    <h3>Do I need a standalone ECU to tune a 2JZ-GE or IS300?</h3>
+    <p>No. The factory Gen 1 Denso ECU already has editable fuel, ignition, VVT, rev limit, and
+       DTC tables inside its <code>.cuw</code> calibration file. CUWEditor opens and edits that
+       stock file directly, so you can experiment with your own tune without buying a standalone
+       ECU.</p>
+    <h3>How do you tune a 2JZ-GE or IS300 without a standalone ECU?</h3>
+    <p>Pull your car's current <code>.cuw</code> from Toyota TIS using Techstream, open it in
+       CUWEditor to edit the tables (or apply a built-in preset), export the edited
+       <code>.cuw</code>, then flash it back with Toyota's own Calibration Update Wizard - see
+       <a href="how-to.html">How to use</a> for the full workflow.</p>
+    <h3>How much does it cost to tune an IS300 or 2JZ-GE's stock ECU?</h3>
+    <p>CUWEditor is $50 one-time per car. Add a Toyota TIS 2-day pass (around $30) to pull your
+       calibration file and a J2534 cable to flash it back - well under the cost of a standalone
+       ECU. See <a href="buy.html">Buy</a>.</p>
+    <h3>Is CUWEditor a 2JZ standalone ECU?</h3>
+    <p class="mute">No. CUWEditor isn't a standalone ECU or engine management system - it edits
+       your car's existing factory Denso ECU tables instead of replacing the ECU.</p>
   </div>
 
   <div class="card">
