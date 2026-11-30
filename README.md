@@ -76,7 +76,7 @@ get the `.cuw` matched to your vehicle/CAL ID.
 
 ## Pricing
 
-CUWEditor is a **Windows desktop app** - no account, no server, no subscription.
+CUWEditor is a **Windows desktop app** - no account, no subscription.
 It runs as a free trial out of the box so you can explore the UI on a sample file;
 a one-time purchase unlocks opening, editing, and exporting your own real `.cuw`
 files.
