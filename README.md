@@ -65,6 +65,15 @@ Full workflow - what hardware you need, how TIS fits in, step by step - is on th
 Full details, links, and the step-by-step flash workflow are on the
 [How to use it](https://cs92604.github.io/CUWEditor/how-to.html) page.
 
+<sub>Techstream keygen/bypass sites exist and some of them work - don't use them.
+Bypassing commercial software's licensing is unethical even when it works. Get a
+real Techstream subscription instead.</sub>
+
+<sub>TIS (Toyota's own portal, separate from Techstream) is sold in short-term
+passes - a 2-Day subscription is around $30 - and is the only legitimate way to
+get the `.cuw` matched to your vehicle/CAL ID.
+[techinfo.toyota.com](https://techinfo.toyota.com/)</sub>
+
 ## Pricing
 
 CUWEditor is a **Windows desktop app** - no account, no server, no subscription.
@@ -77,6 +86,11 @@ own purchase. There's no automated checkout yet: email
 [cuweditor@gmail.com](mailto:cuweditor@gmail.com) to buy. Bulk/dealership pricing
 is available over email too. See [Buy](https://cs92604.github.io/CUWEditor/buy.html)
 for details.
+
+<sub>Discount: send a `.cuw` for any 2JZ-GE, 1JZ-GE, 2JZ-GTE, or 1JZ-GTE car
+**before** buying and you get a discount on your license. Submission has to come
+in before the purchase - there's no retroactive discount for buying first. See
+[Support](https://cs92604.github.io/CUWEditor/support.html).</sub>
 
 ## Help it get there
 
