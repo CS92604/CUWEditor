@@ -6,6 +6,13 @@
 <title>Buy - CUWEditor</title>
 <link rel="icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="css/theme.css">
+<style>
+  .pricebox { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 4px 0 2px; }
+  .pricebox .was { font-size: 22px; color: var(--faint); text-decoration: line-through; }
+  .pricebox .now { font-size: 40px; font-family: var(--font-semi); color: var(--ink); }
+  .pricebox .per { font-size: 14px; color: var(--faint); }
+  .pricetag { display: inline-block; background: var(--green); color: #06130c; font-family: var(--font-semi); font-size: 12px; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px; }
+</style>
 </head>
 <body>
 <canvas class="bg" id="bg" width="96" height="60"></canvas>
@@ -29,9 +36,18 @@
 <main class="wrap">
   <div class="card">
     <h1>Buy CUWEditor</h1>
+    <div class="pricetag">Limited-time price</div>
+    <div class="pricebox">
+      <span class="was">$120</span>
+      <span class="now">$50</span>
+      <span class="per">one-time, per car</span>
+    </div>
     <p><strong>A one-time purchase, sold directly - no subscription, no account, no server.</strong>
-       Email <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a> to buy a copy. Pricing and
-       the exact delivery method are handled over email for now; there's no automated checkout yet.</p>
+       $50 unlocks the full version for one car (one set of CAL IDs). A new car needs its own
+       purchase. Email <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a> to buy a copy -
+       there's no automated checkout yet, so the exact delivery method is handled over email.</p>
+    <p class="mute">Buying for a shop, a dealership, or more than one car? Bulk pricing can be worked
+       out over email too - just ask.</p>
     <div class="note amber">Nothing on this page collects payment or personal information. Reaching
        out by email is the only way to buy right now.</div>
   </div>
