@@ -1,0 +1,27 @@
+Copyright (c) 2026 CUWEditor
+
+All rights reserved.
+
+This repository and the CUWEditor desktop application are proprietary,
+closed-source software. No permission is granted to copy, modify, merge,
+publish, distribute, sublicense, rent, lease, or sell this software or its
+source code, in whole or in part, in any form. No permission is granted to
+reverse engineer, decompile, disassemble, or otherwise attempt to derive the
+source code, algorithms, table definitions, or checksum/security logic of
+this software, except to the extent such restriction is prohibited by
+applicable law.
+
+Viewing this repository's published source (the project's public site) is
+permitted; nothing above authorizes reuse of it. Screenshots, logos, icons,
+and other assets in this repository remain the property of their owner and
+may not be reused without permission.
+
+This software is provided "AS IS", without warranty of any kind, express or
+implied, including but not limited to warranties of merchantability, fitness
+for a particular purpose, accuracy, or non-infringement. In no event shall
+the author(s) be liable for any claim, damages, or other liability arising
+from, out of, or in connection with this software or its use.
+
+See https://cs92604.github.io/CUWEditor/terms.html for the full terms of use
+that govern the CUWEditor application, including its off-road-use-only
+restriction and complete disclaimers.
