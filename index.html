@@ -36,14 +36,17 @@
       not raw hex. Don't want to start from a blank table? 12 built-in presets and off-the-shelf
       tune bundles are one click away.
     </p>
+    <p class="mute" style="font-size:13px; margin-bottom:18px;">
+      Windows desktop app &nbsp;&middot;&nbsp; Confirmed on the Lexus IS300 (2JZ-GE) &nbsp;&middot;&nbsp;
+      <s style="color:var(--faint);">$120</s> <strong style="color:var(--ink);">$50</strong> one-time, per car
+    </p>
     <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
       <a class="btn primary" href="how-to.html">How to use it</a>
       <a class="btn" href="sandbox.html">Try the live demo</a>
       <a class="btn success" href="buy.html">Buy CUWEditor</a>
     </div>
     <p class="mute" style="margin-top:14px; font-size:13.5px;">
-      <s style="color:var(--faint);">$120</s> <strong style="color:var(--ink);">$50</strong>,
-      one time, per car - limited-time price. See <a href="buy.html">Buy</a> for details.
+      Limited-time price. See <a href="buy.html">Buy</a> for details.
     </p>
   </div>
 
@@ -86,74 +89,47 @@
   <div class="card">
     <h2>Why this exists: tuning your own stock ECU, without the usual cost</h2>
     <p>
-      Right now, experimenting with tuning a Toyota running a first-generation (Gen 1) Denso ECU
-      usually means one of three things: buying a standalone ECU (often $1,000+ before install or
-      a dyno tune), mailing your ECU off to a send-in tuning service and waiting on shipping and
-      downtime, or buying a pre-flashed / swap-in ECU and hoping it matches your car. All three
-      cost real money and put your car's tune in someone else's hands.
-    </p>
-    <p>
-      The goal here is to make that unnecessary. With a basic laptop, CUWEditor, a J2534 cable, and
-      TIS access, anyone can open their own car's <strong>stock ECU calibration</strong> and
-      experiment with it directly - no standalone hardware to buy, no ECU to ship off, no
-      pre-flashed unit to source. See the <a href="buy.html">Buy</a> page.
+      Experimenting with a Gen 1 Denso ECU usually means buying standalone hardware (often
+      $1,000+), mailing your ECU off to a tuning service, or sourcing a pre-flashed unit - real
+      money, and your car's tune in someone else's hands. With a laptop, CUWEditor, a J2534 cable,
+      and TIS access, you open your own stock calibration and experiment with it directly instead.
+      See the <a href="buy.html">Buy</a> page.
     </p>
   </div>
 
   <div class="card">
     <h2>What this is</h2>
     <p>
-      This is an independent reverse-engineering project - not a Toyota or Lexus product,
-      and not affiliated with Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries
-      or trademark holders in any way. It reads and writes the <code>.cuw</code> calibration
-      container format, decodes the tables inside it (fuel, ignition timing, VVT, rev limit, DTCs,
-      and more), and gives you a real editor for them: value grids, heatmaps, 2D/3D graphs,
-      undo/redo, a hex view, and a diff view - instead of a hex editor and a prayer.
+      An independent reverse-engineering project - not a Toyota or Lexus product, and not
+      affiliated with Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or
+      trademark holders. It reads and writes the <code>.cuw</code> calibration container format,
+      decodes the tables inside it (fuel, ignition timing, VVT, rev limit, DTCs, and more), and
+      gives you a real editor for them: value grids, heatmaps, 2D/3D graphs, undo/redo, a hex view,
+      and a diff view - instead of a hex editor and a prayer.
     </p>
     <p>
-      It never talks to your ECU directly. You open a <code>.cuw</code>, edit it, and export a new
-      one. Flashing it back to the car is a separate step - see the
-      <a href="how-to.html">How to use</a> page for the full workflow.
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>Edit, export, flash</h2>
-    <p>
-      This isn't just a viewer. You edit tables in a real editor, then export a new
-      <code>.cuw</code> with the image checksums automatically rebalanced. None of this protects
-      you from a bad edit you made on purpose - that part is entirely on you, so double-check your
-      own tables before you flash.
+      You edit tables, then export a new <code>.cuw</code> with its checksum automatically
+      rebalanced. It never talks to your ECU directly - flashing back to the car is a separate
+      step, and none of this protects you from a bad edit you made on purpose, so double-check
+      your own tables before you flash. See <a href="how-to.html">How to use</a> for the full
+      workflow.
     </p>
   </div>
 
   <div class="card">
-    <h2>Explicit focus: Toyota's Gen 1 Denso ECUs, the early OBD2 era</h2>
+    <h2>Explicit focus: Toyota's Gen 1 Denso ECUs</h2>
     <p>
-      This project is built around Toyota and Lexus cars running first-generation (Gen 1) Denso
-      ECUs - the early OBD2 generation, which covers a lot more than one engine: 1JZ/2JZ chassis,
-      the UZ V8s, 3S-GTE, 2ZZ-GE, and others all ran ECUs from this same lineage. <strong>Confirmed,
-      named tables</strong> exist for one specific ECU today: the <strong>Lexus IS300</strong>'s
-      (2JZ-GE, NEC/Renesas V850 CPU). Every table this app can confidently name and edit was
-      reverse-engineered from a real IS300 calibration, byte by byte - see the
-      <a href="roadmap.html">Roadmap</a> page for the plan to confirm the rest, chassis by chassis.
-    </p>
-    <p>
-      That narrow confirmed list isn't the limit of what's usable, though. The app's auto table
-      finder and library matcher don't care which Gen 1 Denso ECU a file is from - they detect
-      tables purely from a file's own byte layout (dims header, increasing axis, interleaved row
-      labels), independent of CPU or calibration ID, and score what they find against the known
-      IS300 tables. Load a <code>.cuw</code> from any other Gen 1 Denso ECU car today and you'll
-      get real, usable auto-detected tables - unnamed and unconfirmed, but real. That's a genuine
-      feature worth experimenting with if you know what you're doing and verify every edit yourself
-      before trusting it.
+      Built around Toyota/Lexus cars running first-generation (Gen 1) Denso ECUs - the early OBD2
+      era shared by the 1JZ/2JZ chassis, the UZ V8s, 3S-GTE, 2ZZ-GE, and others. Fully confirmed,
+      table by table, on one today: the <strong>Lexus IS300</strong> (2JZ-GE). The app's auto table
+      finder also picks up real, usable tables on <em>any</em> Gen 1 Denso <code>.cuw</code> -
+      unnamed and unconfirmed elsewhere, but real. See <a href="roadmap.html">Roadmap</a> for
+      what's confirmed and what's next, chassis by chassis.
     </p>
     <div class="note amber">
-      <strong>You can help close that gap.</strong> If you have a <code>.cuw</code> from any Gen 1
-      Denso ECU Toyota or Lexus this app doesn't fully support yet - a different IS300 model year, a
-      SportCross, a sedan, a Supra, an Aristo, a UZ-powered car, anything running this ECU
-      generation - submit it and I will try to build the app to support it. See the
-      <a href="how-to.html">How to use</a> page for what a usable submission needs.
+      <strong>You can help close that gap.</strong> Got a <code>.cuw</code> from a Gen 1 Denso
+      Toyota or Lexus this app doesn't fully support yet? Submit it and I'll build support for it.
+      See <a href="how-to.html">How to use</a> for what a usable submission needs.
     </div>
   </div>
 
