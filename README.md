@@ -1,64 +1,87 @@
-# CUWEditor
+<div align="center">
+  <img src="assets/icon-64.png" width="64" height="64" alt="CUWEditor">
 
-**A table editor for Toyota's own calibration files.**
+  # CUWEditor
 
-[Live site](https://cs92604.github.io/CUWEditor/) · [Try the demo](https://cs92604.github.io/CUWEditor/sandbox.html) · [Buy](https://cs92604.github.io/CUWEditor/buy.html)
+  A table editor for Toyota's own calibration files.
 
-CUWEditor is a Windows desktop app that opens a real Toyota/Lexus `.cuw` calibration
-file - the same container TIS provides for a car and the Calibration Update Wizard
-flashes back - and lets you see and edit the fuel, ignition, VVT, rev limit, and DTC
-tables inside it in plain numbers, instead of raw hex.
+  [**Live site**](https://cs92604.github.io/CUWEditor/) &nbsp;·&nbsp;
+  [**Try the demo**](https://cs92604.github.io/CUWEditor/sandbox.html) &nbsp;·&nbsp;
+  [**Buy**](https://cs92604.github.io/CUWEditor/buy.html)
+</div>
 
-This repository is the project's **public marketing/demo site**, not the app itself.
-It's a static site (plain HTML/CSS/JS, no build step) deployed with GitHub Pages.
+<br>
 
-## What's in the app
+CUWEditor opens a real Toyota/Lexus `.cuw` calibration file - the same container TIS
+hands you for your car, and the one the Calibration Update Wizard flashes back - and
+turns the fuel, ignition, VVT, rev limit, and DTC tables inside it into something you
+can actually read and edit, instead of a hex dump.
 
-- A real table editor: value grids, heatmaps, 2D/3D graphs, undo/redo
-- A hex view with a live inspector, find, and marks - the ground truth under every table
-- An auto table finder and library matcher that scores detected tables against known ones
-- 12 built-in presets / off-the-shelf tune bundles, split into **STABLE** and **EXPERIMENTAL** tiers
-- A DTC editor (off-road/track use only, behind a separate unlock)
-- A changes/diff view, by table or as raw bytes
-- Export with the image checksum automatically rebalanced
+This repo is the project's site: a static page describing the app, a sandbox you can
+click around in your browser, and the buy page. The app itself is a Windows desktop
+download.
 
-See [How to use it](https://cs92604.github.io/CUWEditor/how-to.html) for the full
-TIS → CUWEditor → Calibration Update Wizard workflow, and the
-[sandbox](https://cs92604.github.io/CUWEditor/sandbox.html) for a hands-on look
-(plus real, redacted screenshots from the actual app).
+<br>
 
-## Current scope
+<p align="center">
+  <img src="assets/screens/tables.jpg" width="49%" alt="Table editor">
+  <img src="assets/screens/overview.jpg" width="49%" alt="Overview screen">
+</p>
 
-Deeply confirmed on one platform so far: the **Lexus IS300** (2JZ-GE, NEC/Renesas V850
-CPU, Gen 1 Denso ECU). The immediate goal is full support across every other 2JZ
-chassis (Supra, Aristo, Chaser, Cresta, Mark II, Soarer, ...), then other Toyota
-engine families on the same ECU lineage. See
-[Roadmap](https://cs92604.github.io/CUWEditor/roadmap.html).
+<br>
 
-## Repo layout
+## What it does
 
-```
-index.html      Home
-how-to.html      What you need + step-by-step workflow
-sandbox.html     Interactive mock of the editor UI + real redacted screenshots
-roadmap.html     Scope and what's next
-buy.html         Pricing and how to buy
-support.html     .cuw submission program / contact
-terms.html       Terms of use
-css/, js/        Shared theme and background effect
-assets/          Icons and screenshots
-```
+- A real table editor - value grids, heatmaps, 2D/3D graphs, undo/redo
+- A hex view with a live inspector, find, and marks, for when you want to check the raw bytes behind a table
+- An auto table finder that scores unlabeled tables against a library of known ones
+- 12 built-in tunes you can apply with one click, split into **stable** (confirmed, low-risk) and **experimental** tiers
+- A DTC editor, gated behind a separate unlock, for off-road/track use
+- A diff view showing every cell you've changed, by table or as raw bytes
+- Export rebalances the file's checksum automatically
 
-## Contributing
+<p align="center">
+  <img src="assets/screens/hex.jpg" width="32%" alt="Hex view">
+  <img src="assets/screens/presets.jpg" width="32%" alt="Presets">
+  <img src="assets/screens/changes.jpg" width="32%" alt="Changes view">
+</p>
 
-The most useful contribution isn't code - it's data. Submitting a real `.cuw` from a
-Gen 1 Denso ECU Toyota/Lexus this app doesn't fully support yet is what closes the
-scope gap above, and it's rewarded with a purchase discount. See
-[Support](https://cs92604.github.io/CUWEditor/support.html).
+Full workflow - what hardware you need, how TIS fits in, step by step - is on the
+[How to use it](https://cs92604.github.io/CUWEditor/how-to.html) page.
 
-## Disclaimer
+## Where it stands
 
-Independent reverse-engineering project. Not affiliated with, endorsed by, or
+Fully reverse-engineered, table by table, on one car so far: the **Lexus IS300**
+(2JZ-GE, Gen 1 Denso ECU). Next up is the rest of the 2JZ family - Supra, Aristo,
+Chaser, Cresta, Mark II, Soarer - then other Toyota engine families running the same
+generation of ECU. Details on [Roadmap](https://cs92604.github.io/CUWEditor/roadmap.html).
+
+## Help it get there
+
+The thing that moves the roadmap fastest isn't code, it's data. Send in a real `.cuw`
+from a car this app doesn't support yet and you'll get a discount on a license for
+your trouble. See [Support](https://cs92604.github.io/CUWEditor/support.html) for
+what counts.
+
+## In this repo
+
+| | |
+|---|---|
+| `index.html` | Home |
+| `how-to.html` | Hardware, setup, and the full edit → export → flash workflow |
+| `sandbox.html` | Click-around mock of the editor, plus real screenshots from the app |
+| `roadmap.html` | What's confirmed, what's next |
+| `buy.html` | Pricing |
+| `support.html` | The `.cuw` submission program, and contact |
+| `terms.html` | Terms of use |
+| `css/`, `js/` | Shared theme and the canvas background |
+| `assets/` | Icons and screenshots |
+
+Plain HTML/CSS/JS, no build step, served with GitHub Pages.
+
+---
+
+<sub>Independent reverse-engineering project. Not affiliated with, endorsed by, or
 connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or
-trademark holders. For off-road / closed-course use only - see
-[Terms](https://cs92604.github.io/CUWEditor/terms.html).
+trademark holders. Off-road / closed-course use only - see
+<a href="https://cs92604.github.io/CUWEditor/terms.html">Terms</a>.</sub>
