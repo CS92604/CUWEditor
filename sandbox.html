@@ -175,19 +175,34 @@
         </div>
 
         <div class="pane" id="pane-presets">
+          <div class="note amber" style="margin-top:0;">
+            Off-the-shelf tunes, not blank tables. Tick a few and hit "Apply selected" for a
+            one-click bundle, or apply a single one on its own - no manual table editing needed.
+          </div>
           <div class="panel">
-            <span class="tier stable">STABLE</span>
-            <h3 style="margin:4px 0 6px;">Demo preset - sample bump</h3>
-            <p class="mute" style="margin:0 0 10px;">A made-up example of a confirmed, well-understood tune: Demo Table A, row 1 -&gt; 60.</p>
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+              <input type="checkbox" class="preset-pick" data-name="Demo preset - sample bump" style="margin-top:5px;">
+              <span style="flex:1;">
+                <span class="tier stable">STABLE</span>
+                <h3 style="margin:4px 0 6px;">Demo preset - sample bump</h3>
+                <p class="mute" style="margin:0 0 10px;">An off-the-shelf example of a confirmed, well-understood tune - apply it as-is: Demo Table A, row 1 -&gt; 60.</p>
+              </span>
+            </label>
             <button class="btn primary" onclick="toast('Sandbox demo - nothing applied')">Apply now</button>
           </div>
           <div class="panel">
-            <span class="tier experimental">EXPERIMENTAL</span>
-            <h3 style="margin:4px 0 6px;">Demo preset - sample starting point</h3>
-            <p class="mute" style="margin:0 0 10px;">A made-up example of a starting-point tune, not a validated one: Demo Table B, row 2 -&gt; 250.</p>
+            <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+              <input type="checkbox" class="preset-pick" data-name="Demo preset - sample starting point" style="margin-top:5px;">
+              <span style="flex:1;">
+                <span class="tier experimental">EXPERIMENTAL</span>
+                <h3 style="margin:4px 0 6px;">Demo preset - sample starting point</h3>
+                <p class="mute" style="margin:0 0 10px;">An off-the-shelf example of a starting-point tune, not a validated one - apply it as-is: Demo Table B, row 2 -&gt; 250.</p>
+              </span>
+            </label>
             <button class="btn primary" onclick="toast('Sandbox demo - nothing applied')">Apply now</button>
           </div>
-          <p class="mute">The real Presets tab ships 12 built-in tunes with plain-language descriptions - see the <a href="#features">full feature list</a> below.</p>
+          <button class="btn primary" id="apply-selected" style="margin-top:4px;">Apply selected (0)</button>
+          <p class="mute">The real Presets tab ships 12 built-in tunes, each ready to apply off the shelf, with plain-language descriptions - see the <a href="#features">full feature list</a> below.</p>
         </div>
 
         <div class="pane" id="pane-dtc">
@@ -296,6 +311,18 @@
   });
   document.getElementById('appwin-title').addEventListener('dblclick', () => {
     appwin.classList.toggle('maximized');
+  });
+
+  const presetPicks = document.querySelectorAll('.preset-pick');
+  const applySelected = document.getElementById('apply-selected');
+  function refreshSelectedCount() {
+    const n = document.querySelectorAll('.preset-pick:checked').length;
+    applySelected.textContent = 'Apply selected (' + n + ')';
+  }
+  presetPicks.forEach(cb => cb.addEventListener('change', refreshSelectedCount));
+  applySelected.addEventListener('click', () => {
+    const picked = [...document.querySelectorAll('.preset-pick:checked')];
+    toast(picked.length ? 'Sandbox demo - nothing applied (' + picked.length + ' picked)' : 'Tick one or more presets first');
   });
 
   const bytes = [];
