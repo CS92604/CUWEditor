@@ -1,6 +1,6 @@
-/* Port of theme.rs backdrop(): a 4-corner diagonal gradient (bg_a -> bg_b) under three domain-warped
-   sine glows (accent / glow2 / glow3). Computed on a small grid and smoothly upscaled by the browser,
-   which matches the app's coarse vertex mesh. 48 s seamless loop, same as the app. */
+/* Port of the desktop app's own backdrop animation: a 4-corner diagonal gradient under three
+   domain-warped sine glows. Computed on a small grid and smoothly upscaled by the browser, matching
+   the app's coarse vertex mesh. 48 s seamless loop, same as the app. */
 (function () {
   var cv = document.getElementById('bg');
   if (!cv || !cv.getContext) return;

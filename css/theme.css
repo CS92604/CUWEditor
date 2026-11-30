@@ -1,5 +1,5 @@
-/* CUWEditor site theme - ported 1:1 from src/theme.rs's PAL palette (dark grey glass, blue accent,
-   soft moving glows). Keep these values in sync with that file if the app's palette ever changes. */
+/* CUWEditor site theme - ported 1:1 from the desktop app's own color palette (dark grey glass,
+   blue accent, soft moving glows). Keep these values in sync with the app if its palette changes. */
 :root {
     --bg-a: #323742;      /* gradient top-left */
     --bg-b: #15171c;      /* gradient bottom-right */
@@ -48,9 +48,9 @@ body {
     display: flow-root; /* keeps the topbar's top margin inside body instead of collapsing out */
 }
 
-/* Backdrop: drawn by js/backdrop.js, a port of theme.rs's backdrop() (diagonal gradient plus three
-   drifting blue glows). The canvas is a tiny grid the browser scales up smoothly. The gradient here
-   is only the fallback before the script runs or if it is blocked. */
+/* Backdrop: drawn by js/backdrop.js, a port of the app's own backdrop animation (diagonal gradient
+   plus three drifting blue glows). The canvas is a tiny grid the browser scales up smoothly. The
+   gradient here is only the fallback before the script runs or if it is blocked. */
 .bg {
     position: fixed;
     inset: 0;
@@ -140,7 +140,7 @@ code, .mono { font-family: var(--font-mono); }
 .buy-cta:hover { background: linear-gradient(135deg, rgba(98, 214, 150, 0.55), rgba(98, 214, 150, 0.22)); text-decoration: none; }
 .buy-cta.active { background: linear-gradient(135deg, var(--green), rgba(98, 214, 150, 0.55)); border-color: var(--green); color: #0b2117; }
 
-/* --- Cards / panels / wells, matching theme.rs's card()/panel()/well() --- */
+/* --- Cards / panels / wells, matching the app's own card/panel/well styling --- */
 .card {
     background: var(--glass-fill);
     backdrop-filter: blur(20px) saturate(140%);
@@ -180,7 +180,7 @@ code, .mono { font-family: var(--font-mono); }
 }
 .sect:first-child { margin-top: 0; }
 
-/* --- Buttons, matching theme.rs's pri()/btn()/danger() --- */
+/* --- Buttons, matching the app's own button styling --- */
 .btn {
     display: inline-block;
     font-family: var(--font-ui);
@@ -199,7 +199,7 @@ code, .mono { font-family: var(--font-mono); }
 .btn.success { background: var(--green); border-color: var(--green); color: #0b2117; }
 .btn.success:hover { filter: brightness(1.12); }
 
-/* --- Notes / banners, matching theme.rs's note() --- */
+/* --- Notes / banners, matching the app's own banner styling --- */
 .note {
     border-radius: var(--radius-panel);
     border: 1px solid;
@@ -230,6 +230,12 @@ code, .mono { font-family: var(--font-mono); }
 @media (max-width: 760px) {
     .grid2, .grid3 { grid-template-columns: 1fr; }
     h1 { font-size: 24px; }
+}
+@media (max-width: 560px) {
+    .topbar-card { flex-wrap: wrap; row-gap: 8px; padding: 10px 14px; }
+    .brand { font-size: 16px; }
+    .nav { order: 3; width: 100%; margin-left: 0; justify-content: center; }
+    .buy-cta { margin-left: auto; }
 }
 .kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 13.5px; }
 .kv:last-child { border-bottom: none; }

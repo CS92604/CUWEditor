@@ -87,10 +87,11 @@ own purchase. There's no automated checkout yet: email
 is available over email too. See [Buy](https://cs92604.github.io/CUWEditor/buy.html)
 for details.
 
-<sub>Discount: send a `.cuw` for any 2JZ-GE, 1JZ-GE, 2JZ-GTE, or 1JZ-GTE car
-**before** buying and you get a discount on your license. Submission has to come
-in before the purchase - there's no retroactive discount for buying first. See
-[Support](https://cs92604.github.io/CUWEditor/support.html).</sub>
+<sub>Discount: send a real `.cuw` from any Toyota or Lexus running a first-generation
+(Gen 1) Denso ECU - 1JZ/2JZ (any variant) is the current focus, but any other Gen 1
+Denso ECU car counts too - **before** buying and you get a discount on your license.
+Submission has to come in before the purchase - there's no retroactive discount for
+buying first. See [Support](https://cs92604.github.io/CUWEditor/support.html).</sub>
 
 ## Help it get there
 
