@@ -196,6 +196,8 @@ code, .mono { font-family: var(--font-mono); }
 .btn.primary { background: var(--accent); border-color: var(--accent); }
 .btn.primary:hover { filter: brightness(1.12); }
 .btn.danger { background: var(--red); border-color: var(--red); color: #241012; }
+.btn.success { background: var(--green); border-color: var(--green); color: #0b2117; }
+.btn.success:hover { filter: brightness(1.12); }
 
 /* --- Notes / banners, matching theme.rs's note() --- */
 .note {
