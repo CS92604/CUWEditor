@@ -54,12 +54,29 @@ the app. CUWEditor itself shows everything in plain numbers.</sub>
 Full workflow - what hardware you need, how TIS fits in, step by step - is on the
 [How to use it](https://cs92604.github.io/CUWEditor/how-to.html) page.
 
-## Where it stands
+## What you need
 
-Fully reverse-engineered, table by table, on one car so far: the **Lexus IS300**
-(2JZ-GE, Gen 1 Denso ECU). Next up is the rest of the 2JZ family - Supra, Aristo,
-Chaser, Cresta, Mark II, Soarer - then other Toyota engine families running the same
-generation of ECU. Details on [Roadmap](https://cs92604.github.io/CUWEditor/roadmap.html).
+- A **J2534 cable** - a Tactrix OpenPort 2.0 is the known-good choice
+- **Toyota Techstream 18.0.0.3** and the **Calibration Update Wizard (Cuw.exe) 8.35.0.1**, both from Toyota's own TIS portal
+- A **Techstream activation/license**
+- A **`.cuw` file for your specific car**, obtained through TIS (not dumped off the ECU)
+- **CUWEditor itself** - see [Pricing](#pricing) below
+
+Full details, links, and the step-by-step flash workflow are on the
+[How to use it](https://cs92604.github.io/CUWEditor/how-to.html) page.
+
+## Pricing
+
+CUWEditor is a **Windows desktop app** - no account, no server, no subscription.
+It runs as a free trial out of the box so you can explore the UI on a sample file;
+a one-time purchase unlocks opening, editing, and exporting your own real `.cuw`
+files.
+
+<s>$120</s> **$50**, one time, per car (one set of CAL IDs) - a new car needs its
+own purchase. There's no automated checkout yet: email
+[cuweditor@gmail.com](mailto:cuweditor@gmail.com) to buy. Bulk/dealership pricing
+is available over email too. See [Buy](https://cs92604.github.io/CUWEditor/buy.html)
+for details.
 
 ## Help it get there
 
@@ -67,6 +84,13 @@ The thing that moves the roadmap fastest isn't code, it's data. Send in a real `
 from a car this app doesn't support yet and you'll get a discount on a license for
 your trouble. See [Support](https://cs92604.github.io/CUWEditor/support.html) for
 what counts.
+
+## Where it stands
+
+Fully reverse-engineered, table by table, on one car so far: the **Lexus IS300**
+(2JZ-GE, Gen 1 Denso ECU). Next up is the rest of the 2JZ family - Supra, Aristo,
+Chaser, Cresta, Mark II, Soarer - then other Toyota engine families running the same
+generation of ECU. Details on [Roadmap](https://cs92604.github.io/CUWEditor/roadmap.html).
 
 ## In this repo
 
