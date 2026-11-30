@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms - CUWEditor</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas class="bg" id="bg" width="96" height="60"></canvas>
+
+<div class="topbar">
+  <div class="topbar-card">
+    <img class="logo-mark" src="assets/icon-64.png" alt="CUWEditor icon">
+    <div class="brand">CUWEditor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="how-to.html">How to use</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="sandbox.html">Try it</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="terms.html" class="active">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a href="buy.html" class="buy-cta">Buy</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card">
+    <h1>Read before you continue</h1>
+    <div class="note red">Off-road / closed-course use only. This software is not for use on a vehicle driven on public roads.</div>
+  </div>
+
+  <div class="card">
+    <div class="sect">No affiliation</div>
+    <p>This project is not affiliated with, endorsed by, sponsored by, or connected in any way to
+       Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries, dealers, or trademark
+       holders. "Toyota", "Lexus", "CUW", "2JZ", vehicle and ECU part numbers, and similar terms are
+       used only to identify the hardware and file formats this tool reads and writes; their use
+       here claims no license, endorsement, or relationship of any kind.</p>
+
+    <div class="sect">Experimental, unverified software</div>
+    <p>This is independent reverse-engineering work. The calibration file format, checksum
+       algorithm, table definitions, and write path are not confirmed against Toyota's own tools or
+       documentation beyond what this project's own notes describe. Names, scales, units, and
+       "LIKELY"/"POSSIBLE" table matches are best-effort guesses, not verified facts. As of
+       2026-11-16, a file edited and exported with this software has been flashed and run
+       successfully on two real IS300s (the author's own car and a friend's) - but that's two cars,
+       not a guarantee for yours, and most of what this software can do (other tables, other CAL
+       IDs, the DTC editor, and the off-the-shelf tune bundles) is still unverified on real
+       hardware. Nothing here is proven safe for your specific car; verify your own edits before
+       trusting them.</p>
+
+    <div class="sect">Use at your own risk, no warranty</div>
+    <p>This software is provided "AS IS", with no warranty of any kind, express or implied,
+       including fitness for a particular purpose, merchantability, accuracy, or non-infringement.
+       You use it entirely at your own risk.</p>
+
+    <div class="sect">No liability, for anything</div>
+    <p>To the fullest extent permitted by law, the author(s) and contributors accept no
+       responsibility and no liability, direct, indirect, incidental, special, or consequential,
+       for any damage, loss, or injury arising from using this
+       software, or from any file it reads, writes, edits, or helps you produce. This includes,
+       without limitation: ECU damage or permanent failure ("bricking"); engine, transmission,
+       drivetrain, emissions, or any other vehicle component damage; data loss; poor or unsafe
+       tuning and any resulting mechanical failure, fire, or other damage; personal injury or
+       death, to you or anyone else; towing, repair, replacement, or diagnostic costs; lost time,
+       lost use of your vehicle, or any other financial loss; and any fines, citations, failed
+       inspections, or legal consequences from emissions or on-road use. You are solely
+       responsible for every file you create or flash, and for verifying your own work before
+       using it.</p>
+
+    <div class="sect">Release of claims</div>
+    <p>By using this software, you release and forever discharge the author(s) and contributors of
+       this software from any and all claims, demands, causes of action, and liability of any kind,
+       known or unknown, arising from or related to your use of this
+       software, or any file it reads, writes, edits, or helps you produce, to the fullest extent
+       permitted by law.</p>
+
+    <div class="sect">Indemnification</div>
+    <p>You agree to defend, indemnify, and hold harmless the author(s) and contributors from any
+       third-party claim, loss, damage, or expense (including reasonable legal fees) arising out of
+       your use of this software or your breach of this notice.</p>
+
+    <div class="sect">No reverse engineering, no redistribution</div>
+    <p>This software and its source code are proprietary. You may not reverse engineer, decompile,
+       disassemble, or otherwise attempt to derive the source code, algorithms, table definitions,
+       or checksum/security logic of this software, except to the extent such restriction is
+       prohibited by applicable law. You may not copy, redistribute, sublicense, rent, lease, or
+       otherwise make this software or its source code available to any third party, in whole or in
+       part, modified or unmodified, without the author's prior written permission.</p>
+
+    <div class="sect">Coupon program - no retroactive reimbursement</div>
+    <p>The <code>.cuw</code>-submission discount described on the Support page only applies to a
+       purchase made after your submission is received - it is not applied retroactively. If you
+       buy before submitting a qualifying file, there is no reimbursement, refund, or after-the-fact
+       discount for that purchase. Submit first if you want the discount to apply to what you buy.</p>
+
+    <div class="sect">Emissions and legal compliance</div>
+    <p>Any feature that edits DTC/MIL or other emissions-related behavior is for off-road,
+       closed-course, or track vehicles only. It does not make a road vehicle legal or compliant,
+       and using it, or any fuel/ignition/boost edit made with this software, on a vehicle driven on
+       public roads may violate EPA, state, or local law. You are solely responsible for knowing
+       and following the law in your jurisdiction. DTC/MIL editing covers two different kinds of
+       codes: non-emissions codes (for example, automatic-transmission sensor codes left behind by
+       a manual swap) and emissions-monitor codes (secondary O2, catalyst, misfire, EVAP).
+       Non-emissions codes are gated behind a separate developer unlock, off by default, with every
+       change logged. Emissions-monitor codes are not editable at all - this software refuses to
+       disable them regardless of developer unlock, whether through the DTC screen or a loaded
+       tune/preset file.</p>
+
+    <div class="sect">Your files</div>
+    <p>CUWEditor is a desktop app. It runs entirely on your own computer: there is no server, no
+       account, and no file of yours is ever sent anywhere by this software. Every <code>.cuw</code>
+       you open, edit, or export stays on your own machine the whole time.</p>
+
+    <div class="sect">By using this software</div>
+    <p>You confirm that you are at least 18 years old (or the age of majority in your jurisdiction)
+       and legally able to accept this notice; that you have read and understood it; that you are
+       using this software for off-road / closed-course purposes only; and that you accept full and
+       sole responsibility for anything that happens as a result of using it, including ECU damage,
+       bricking, and the consequences of poor tuning. If you do not agree to every part of this
+       notice, do not use this software.</p>
+  </div>
+
+  <div class="card">
+    <p class="mute">This page mirrors, word for word where possible, the disclaimer the desktop app
+       itself shows before it opens any file. It is not legal advice, and it has not been reviewed
+       by a lawyer.</p>
+    <p class="mute">This project was built with AI assistance - mainly polishing code and helping
+       work through the reverse-engineering - alongside a lot of direct human work: the research,
+       the real-car testing, and the decisions throughout were not handed off to a model.</p>
+  </div>
+</main>
+
+<footer>Not affiliated with, endorsed by, or connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or trademark holders.</footer>
+<script src="js/backdrop.js"></script>
+</body>
+</html>

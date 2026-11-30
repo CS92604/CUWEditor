@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUWEditor</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas class="bg" id="bg" width="96" height="60"></canvas>
+
+<div class="topbar">
+  <div class="topbar-card">
+    <img class="logo-mark" src="assets/icon-64.png" alt="CUWEditor icon">
+    <div class="brand">CUWEditor</div>
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="how-to.html">How to use</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="sandbox.html">Try it</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a href="buy.html" class="buy-cta">Buy</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card" style="text-align:center; padding:40px 28px;">
+    <h1>A table editor for Toyota's own calibration files.</h1>
+    <p class="mute" style="max-width:620px; margin:0 auto 18px; font-size:15px;">
+      CUWEditor opens a real Toyota/Lexus <code>.cuw</code> calibration file - the same container
+      TIS provides for your car and the Calibration Update Wizard flashes back - and lets you
+      see and edit the fuel, ignition, VVT, rev limit, and DTC tables inside it in plain numbers,
+      not raw hex. Don't want to start from a blank table? 12 built-in presets and off-the-shelf
+      tune bundles are one click away.
+    </p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn primary" href="how-to.html">How to use it</a>
+      <a class="btn" href="showcase.html">See every screen</a>
+      <a class="btn" href="sandbox.html">Try the sandbox</a>
+      <a class="btn primary" href="buy.html">Buy CUWEditor</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>A desktop app, with a free trial</h2>
+    <p>CUWEditor is a Windows desktop app - no account, no server, no subscription. Download the
+       trial and open it on a sample file right away; a purchased copy unlocks your own
+       <code>.cuw</code> files. See the <a href="sandbox.html">sandbox</a> on this site for a feel
+       of the UI with no download at all - it's a mock of the real editor with sample data, with no
+       way to load or export a real file.</p>
+    <div class="note amber">This site is for showing the app off, not running it. The sandbox page
+       is a simulated look-alike with fake sample data; the real editor - the one that opens your
+       actual <code>.cuw</code> - is the downloadable desktop app. See <a href="buy.html">Buy</a>.</div>
+  </div>
+
+  <div class="card">
+    <h2>Fastest start: presets and off-the-shelf tune bundles</h2>
+    <p>
+      You don't have to know what you're doing to get going. The Presets screen ships with
+      <strong>12 built-in tunes</strong>, each with a plain-language description of exactly what it
+      touches and why, split into two honesty tiers: <strong>STABLE</strong> (well-understood,
+      confirmed tables - rev limiter bumps, a fuel safety margin, a one-raw-count timing nudge) and
+      <strong>EXPERIMENTAL</strong> (a real table, but a starting-point number, not a validated one
+      - turbo/boost tunes, throttle and VVT tweaks, manual-swap DTC codes).
+    </p>
+    <p>
+      Tick a few and hit "Apply selected" for a one-click off-the-shelf bundle, or apply a single
+      tune on its own with its "Apply now" button - no manual table editing required to get a real
+      change onto your car.
+    </p>
+    <div class="note amber">
+      None of these presets have been run on a dyno, logged with a wideband, or checked against
+      knock - every tune says so in its own description. Treat every number as a starting point,
+      not a guarantee.
+    </div>
+    <p class="mute">See the <a href="showcase.html">Showcase</a> page for the full preset list and
+       screenshots of the Presets screen.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why this exists: tuning your own stock ECU, without the usual cost</h2>
+    <p>
+      Right now, experimenting with tuning a Toyota running a first-generation (Gen 1) Denso ECU
+      usually means one of three things: buying a standalone ECU (often $1,000+ before install or
+      a dyno tune), mailing your ECU off to a send-in tuning service and waiting on shipping and
+      downtime, or buying a pre-flashed / swap-in ECU and hoping it matches your car. All three
+      cost real money and put your car's tune in someone else's hands.
+    </p>
+    <p>
+      The goal here is to make that unnecessary. With a basic laptop, CUWEditor, a J2534 cable, and
+      TIS access, anyone can open their own car's <strong>stock ECU calibration</strong> and
+      experiment with it directly - no standalone hardware to buy, no ECU to ship off, no
+      pre-flashed unit to source. See the <a href="buy.html">Buy</a> page.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>What this is</h2>
+    <p>
+      This is an independent reverse-engineering project - not a Toyota or Lexus product,
+      and not affiliated with Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries
+      or trademark holders in any way. It reads and writes the <code>.cuw</code> calibration
+      container format, decodes the tables inside it (fuel, ignition timing, VVT, rev limit, DTCs,
+      and more), and gives you a real editor for them: value grids, heatmaps, 2D/3D graphs,
+      undo/redo, a hex view, and a diff view - instead of a hex editor and a prayer.
+    </p>
+    <p>
+      It never talks to your ECU directly. You open a <code>.cuw</code>, edit it, and export a new
+      one. Flashing it back to the car is a separate step - see the
+      <a href="how-to.html">How to use</a> page for the full workflow.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Edit, export, flash</h2>
+    <p>
+      This isn't just a viewer. You edit tables in a real editor, then export a new
+      <code>.cuw</code> with the image checksums automatically rebalanced. None of this protects
+      you from a bad edit you made on purpose - that part is entirely on you, so double-check your
+      own tables before you flash.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Explicit focus: Toyota's Gen 1 Denso ECUs, the early OBD2 era</h2>
+    <p>
+      This project is built around Toyota and Lexus cars running first-generation (Gen 1) Denso
+      ECUs - the early OBD2 generation, which covers a lot more than one engine: 1JZ/2JZ chassis,
+      the UZ V8s, 3S-GTE, 2ZZ-GE, and others all ran ECUs from this same lineage. <strong>Confirmed,
+      named tables</strong> exist for one specific ECU today: the <strong>Lexus IS300</strong>'s
+      (2JZ-GE, NEC/Renesas V850 CPU). Every table this app can confidently name and edit was
+      reverse-engineered from a real IS300 calibration, byte by byte - see the
+      <a href="roadmap.html">Roadmap</a> page for the plan to confirm the rest, chassis by chassis.
+    </p>
+    <p>
+      That narrow confirmed list isn't the limit of what's usable, though. The app's auto table
+      finder and library matcher don't care which Gen 1 Denso ECU a file is from - they detect
+      tables purely from a file's own byte layout (dims header, increasing axis, interleaved row
+      labels), independent of CPU or calibration ID, and score what they find against the known
+      IS300 tables. Load a <code>.cuw</code> from any other Gen 1 Denso ECU car today and you'll
+      get real, usable auto-detected tables - unnamed and unconfirmed, but real. That's a genuine
+      feature worth experimenting with if you know what you're doing and verify every edit yourself
+      before trusting it.
+    </p>
+    <div class="note amber">
+      <strong>You can help close that gap.</strong> If you have a <code>.cuw</code> from any Gen 1
+      Denso ECU Toyota or Lexus this app doesn't fully support yet - a different IS300 model year, a
+      SportCross, a sedan, a Supra, an Aristo, a UZ-powered car, anything running this ECU
+      generation - submit it and I will try to build the app to support it. See the
+      <a href="how-to.html">How to use</a> page for what a usable submission needs.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>What it is not</h2>
+    <p class="mute">
+      This is independent, experimental software built from reverse-engineering work - not
+      reviewed, certified, or endorsed by Toyota. It's already been flashed and run successfully on
+      real cars (see <a href="terms.html">Terms</a> for specifics), but there's no warranty, and
+      plenty of it is still unverified on real hardware. It is for off-road / closed-course use
+      only - read the full Terms page before you use it on anything you care about.
+    </p>
+  </div>
+</main>
+
+<footer>
+  CUWEditor is an independent project. Not affiliated with, endorsed by, or connected to Toyota
+  Motor Corporation, Lexus, Denso, or any of their subsidiaries or trademark holders.
+</footer>
+<script src="js/backdrop.js"></script>
+</body>
+</html>

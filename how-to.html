@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use - CUWEditor</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas class="bg" id="bg" width="96" height="60"></canvas>
+
+<div class="topbar">
+  <div class="topbar-card">
+    <img class="logo-mark" src="assets/icon-64.png" alt="CUWEditor icon">
+    <div class="brand">CUWEditor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="how-to.html" class="active">How to use</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="sandbox.html">Try it</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a href="buy.html" class="buy-cta">Buy</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card">
+    <h1>How to use it</h1>
+    <p class="mute">How the whole workflow fits together: what you need, how a <code>.cuw</code> gets from TIS to your car and back, a tour of the screens, and what a good CUW submission looks like.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">What you need</div>
+
+    <h3>1. A J2534 cable</h3>
+    <p>A Tactrix OpenPort 2.0 (the real/namebrand one) is the known-good choice. A knockoff clone
+       can work, but use caution: cheap clones have been reported to drop connection or misreport
+       status mid-write, which is the worst time for that to happen on a live ECU flash.</p>
+    <p class="mute">The developer has personally only been able to get a knockoff, and it's worked
+       fine so far - but that's one unit, not a guarantee. Know the risk going in: either have a
+       backup ECU on hand, or go in understanding what a dropped connection mid-write on a clone
+       cable could cost you.</p>
+    <p><a href="https://tactrix.com/" target="_blank" rel="noopener">Tactrix OpenPort 2.0 (official store)</a></p>
+
+    <h3>2. Toyota Techstream + Calibration Update Wizard</h3>
+    <p>This workflow is built around Techstream 18.0.0.3 and Calibration Update Wizard (Cuw.exe)
+       8.35.0.1. Both are distributed through Toyota's own TIS portal, not as a standalone public
+       download - that's the official, legitimate source for these exact versions and the only
+       place to get them in a way that keeps them genuine.</p>
+    <p><a href="https://techinfo.toyota.com/" target="_blank" rel="noopener">Toyota TIS (techinfo.toyota.com)</a></p>
+
+    <h3>3. A Techstream activation/license</h3>
+    <p>Stay away from keygen sites, even if they work perfectly fine. Attempting to bypass
+       commercial software's licensing is unethical, regardless of whether a given keygen or bypass
+       link happens to work. Get a real Techstream subscription instead - it's the only legitimate
+       way to get a working activation. There is no way to get a free TIS license (TIS &ne;
+       Techstream - 2 similar but separate things).</p>
+
+    <h3>4. A .cuw file for your specific car</h3>
+    <p>Finding or obtaining a <code>.cuw</code> for your exact vehicle/CAL ID is on you - this app
+       doesn't help source one, and won't. A Toyota TIS 2-Day subscription (around $30) is the
+       realistic way to get one: TIS provides the calibration file matched to your vehicle/CAL ID
+       - it is not dumped directly off your ECU over the cable. Before you make any CUWEditor
+       edits, use that same TIS access to apply Toyota's latest official calibration update to your
+       car first, then obtain <em>that</em> updated calibration as your unmodified baseline -
+       editing a stale calibration just means you're missing whatever Toyota already fixed.</p>
+    <p>While you have TIS access, it's worth pulling everything else for your car too, not just the
+       calibration: Service Bulletins, Repair Manuals, Wiring Diagrams, Technical Training material,
+       and Other Technical Information are all in there under the same subscription. Grab and
+       archive what you need for your specific Toyota(s) while the clock is running - you're paying
+       for the access either way.</p>
+
+    <h3>5. CUWEditor itself</h3>
+    <p>A Windows desktop app - no account, no server. See <a href="buy.html">Buy</a> for the trial
+       and the full version.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">How it works</div>
+    <p>Techstream identifies your vehicle and its current CAL ID over the OpenPort cable; TIS
+       (which requires Techstream to run at all) then provides the matching <code>.cuw</code>
+       calibration file (Toyota's own calibration container format) for that CAL ID - it is not
+       dumped directly off the ECU. CUWEditor opens that
+       <code>.cuw</code>, decodes its tables (fuel, ignition, VVT, rev limit, DTCs, etc.), and lets
+       you view and edit them. It never talks to the car directly - it only reads and writes the
+       <code>.cuw</code> file on disk. Techstream + the Calibration Update Wizard are what actually
+       flash a <code>.cuw</code> back to the ECU.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">Step by step</div>
+    <p>1. In TIS, obtain the <code>.cuw</code> calibration file matching your ECU's current CAL ID
+       (identified via Techstream over the OpenPort cable).</p>
+    <p>2. Open CUWEditor on your computer and open that <code>.cuw</code> file. A progress bar shows each real step as the app reads it.</p>
+    <p>3. Edit tables (fuel, ignition, VVT and so on), try a built-in tune from Presets, or unlock DTC editing - off-road/track use only, see the <a href="terms.html">Terms</a> page.</p>
+    <p>4. Export the edited file. CUWEditor writes a new <code>.cuw</code> with your changes and the checksums rebalanced to match.</p>
+    <p>5. Load that exported <code>.cuw</code> into the Calibration Update Wizard (Cuw.exe) and
+       flash it to the car exactly like you would a stock Toyota calibration update.</p>
+    <p class="mute">Undo/redo, the raw hex view, and the detected-table list are all there to check
+       your edits before you export - use them. Nothing here has been proven safe on real
+       hardware; verify carefully before flashing.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">A quick tour of the screens</div>
+    <p>Three top-level screens once a file is open: <strong>Overview</strong> (vehicle/engine
+       summary and known-file status), <strong>Details</strong> (raw header fields, checksum
+       status, CAL ID tools), and <strong>Editor</strong> - where the real work happens, split into
+       five tabs:</p>
+    <div class="panel">
+      <div class="kv"><span class="k">Hex</span><span class="v">Byte-level view with a live inspector, find, marks, and tools - the ground truth underneath every table.</span></div>
+      <div class="kv"><span class="k">Tables</span><span class="v">Every known/confirmed table plus every auto-detected one, as editable grids, heatmaps, or 2D/3D graphs.</span></div>
+      <div class="kv"><span class="k">Presets</span><span class="v">The peak spark-advance clamp and the built-in tune library - see the <a href="showcase.html">Showcase</a> page.</span></div>
+      <div class="kv"><span class="k">DTCs</span><span class="v">View and selectively disable fault codes, behind a separate developer unlock - track/off-road only.</span></div>
+      <div class="kv"><span class="k">Changes</span><span class="v">Every cell that differs from the original file (or a file you compare against), by table or as raw bytes.</span></div>
+    </div>
+    <p>Full screenshots of each one are on the <a href="showcase.html">Showcase</a> page. Want a feel for the UI without downloading anything? Try the <a href="sandbox.html">sandbox</a> - a simulated look-alike with fake sample data, no real file in or out.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">Submitting a .cuw for a car this app doesn't fully support yet</div>
+    <p>If you want to help this project support your car, the most useful submission includes:</p>
+    <div class="panel">
+      <div class="kv"><span class="k">The .cuw file itself</span><span class="v">Obtained from TIS for your car's current CAL ID, ideally after applying Toyota's latest official update first.</span></div>
+      <div class="kv"><span class="k">What car it's from</span><span class="v">Model, model year, trim (e.g. IS300 Sedan vs SportCross), and the CAL ID shown on the Details screen.</span></div>
+      <div class="kv"><span class="k">Anything you already know</span><span class="v">Values you've confirmed yourself, or changes you've made and verified on a real car.</span></div>
+    </div>
+    <p class="mute">Email it to <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a>. See the
+       <a href="support.html">Support</a> page for the submission-reward plan.</p>
+  </div>
+</main>
+
+<footer>Not affiliated with, endorsed by, or connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or trademark holders.</footer>
+<script src="js/backdrop.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap - CUWEditor</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas class="bg" id="bg" width="96" height="60"></canvas>
+
+<div class="topbar">
+  <div class="topbar-card">
+    <img class="logo-mark" src="assets/icon-64.png" alt="CUWEditor icon">
+    <div class="brand">CUWEditor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="how-to.html">How to use</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="sandbox.html">Try it</a>
+      <a href="roadmap.html" class="active">Roadmap</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a href="buy.html" class="buy-cta">Buy</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card">
+    <h1>Roadmap</h1>
+    <p class="mute">Where this project actually is right now, and where it's headed - stated
+       plainly so there's no guessing.</p>
+  </div>
+
+  <div class="card">
+    <h2>Now: the desktop app</h2>
+    <p>CUWEditor is a Windows desktop app, sold directly with a free trial. Built so far: opening a
+       <code>.cuw</code>, the full table editor, the auto table finder and library matcher, presets
+       and the tune library, the DTC editor, and the changes/diff view - see the
+       <a href="showcase.html">Showcase</a> page for all of it.</p>
+  </div>
+
+  <div class="card">
+    <h2>Current state</h2>
+    <p>
+      Deeply confirmed on exactly one platform: the <strong>Lexus IS300</strong> (2JZ-GE,
+      NEC/Renesas V850 CPU inside the Gen 1 Denso ECU). Every table this app can confidently name
+      and edit for that car was reverse-engineered from a real IS300 calibration, byte by byte -
+      see the <a href="showcase.html">Showcase</a> page for what that actually covers today.
+    </p>
+    <p>
+      Beyond the IS300, the app's auto table finder and library matcher already run on any loaded
+      <code>.cuw</code>, regardless of CPU or calibration ID - they just can't promise a table's
+      name or scale is correct for a different chassis until it's been checked against a real file
+      from that car. Right now, that means every other 2JZ chassis is untested, not unsupported in
+      principle.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Goal right now: every specific 2JZ chassis</h2>
+    <p>
+      The immediate goal is full, confirmed support for each 2JZ chassis individually - Supra,
+      Aristo, Chaser, Cresta, Mark II, Soarer, and the rest - not just "probably works because it's
+      the same engine family." Each one needs its own real <code>.cuw</code> to check table
+      addresses, scales, and CAL IDs against, the same way the IS300 was confirmed. See the
+      <a href="support.html">Support</a> page - submitting a <code>.cuw</code> from any of these is
+      exactly what closes this gap, chassis by chassis.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Future: beyond the 2JZ family</h2>
+    <p>
+      Once the 2JZ side is solid across its own chassis, the plan is to expand to other Toyota
+      engine families on the same general Denso ECU lineage - starting with the
+      <strong>UZ family</strong> (1UZ-FE, 2UZ-FE, 3UZ-FE), the <strong>3S-GTE</strong>, and the
+      <strong>2ZZ-GE</strong>, with more to follow from there.
+    </p>
+    <div class="note amber">
+      This is a direction, not a committed timeline. Nothing about these future engines is
+      confirmed, scoped, or started - they aren't on the list because support is close, they're on
+      the list because they're next after 2JZ is actually finished.
+    </div>
+  </div>
+</main>
+
+<footer>Not affiliated with, endorsed by, or connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or trademark holders.</footer>
+<script src="js/backdrop.js"></script>
+</body>
+</html>

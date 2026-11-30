@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase - CUWEditor</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<canvas class="bg" id="bg" width="96" height="60"></canvas>
+
+<div class="topbar">
+  <div class="topbar-card">
+    <img class="logo-mark" src="assets/icon-64.png" alt="CUWEditor icon">
+    <div class="brand">CUWEditor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="how-to.html">How to use</a>
+      <a href="showcase.html" class="active">Showcase</a>
+      <a href="sandbox.html">Try it</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a href="buy.html" class="buy-cta">Buy</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card">
+    <h1>Showcase</h1>
+    <p class="mute">A tour of every screen, with real UI chrome and a fake sample file - no real vehicle data appears anywhere on this page.</p>
+    <div class="note amber">These screenshots are from the sandbox mock on this site, not a real calibration file. Every name, number, and address shown is made up. Try it live on the <a href="sandbox.html">sandbox</a> page.</div>
+  </div>
+
+  <div class="card">
+    <h2>Overview</h2>
+    <iframe class="shot" style="height:260px;border:none;" src="sandbox.html?tab=overview&embed=1" title="Overview screen, sample data"></iframe>
+    <p class="shot-cap">Vehicle/engine summary and known-file status at a glance - sample data shown here.</p>
+
+    <h2>Details</h2>
+    <iframe class="shot" style="height:420px;border:none;" src="sandbox.html?tab=details&embed=1" title="Details screen, sample data"></iframe>
+    <p class="shot-cap">Raw header fields for both CPU images, checksum status, and CAL ID tools.</p>
+
+    <h2>Hex</h2>
+    <iframe class="shot" style="height:320px;border:none;" src="sandbox.html?tab=hex&embed=1" title="Hex screen, placeholder bytes"></iframe>
+    <p class="shot-cap">Byte-level view - the ground truth underneath every table. Placeholder bytes shown here.</p>
+
+    <h2>Tables</h2>
+    <iframe class="shot" style="height:420px;border:none;" src="sandbox.html?tab=tables&embed=1" title="Tables screen, sample tables"></iframe>
+    <p class="shot-cap">Every known/confirmed table plus every auto-detected one, as editable grids. Sample tables shown here.</p>
+
+    <h2>Presets</h2>
+    <iframe class="shot" style="height:420px;border:none;" src="sandbox.html?tab=presets&embed=1" title="Presets screen, sample tunes"></iframe>
+    <p class="shot-cap">The built-in tune library, split into STABLE and EXPERIMENTAL tiers. Sample tunes shown here.</p>
+
+    <h2>DTCs</h2>
+    <iframe class="shot" style="height:320px;border:none;" src="sandbox.html?tab=dtc&embed=1" title="DTC screen, standard SAE codes"></iframe>
+    <p class="shot-cap">Fault code list. Codes shown are standard SAE codes for illustration, not addresses from a real file.</p>
+
+    <h2>Changes</h2>
+    <iframe class="shot" style="height:320px;border:none;" src="sandbox.html?tab=changes&embed=1" title="Changes screen, sample diff"></iframe>
+    <p class="shot-cap">Every cell that differs from the original, by table or as raw bytes. Sample diff shown here.</p>
+  </div>
+
+  <div class="card">
+    <h2>Full feature list</h2>
+    <div class="grid2">
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">File &amp; format</div>
+        <ul>
+          <li>Opens real Toyota/Lexus <code>.cuw</code> calibration containers</li>
+          <li>Both CPU01 and CPU02 images, side by side</li>
+          <li>Checksum status and automatic rebalancing on export</li>
+          <li>CAL ID tools, including a test-flash CAL ID bump</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">Tables</div>
+        <ul>
+          <li>Confirmed, named tables for the Lexus IS300 (2JZ-GE)</li>
+          <li>Auto table finder + library matcher for any Gen 1 Denso ECU file</li>
+          <li>Value grids, heatmaps, and 2D/3D graphs</li>
+          <li>Undo/redo</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">Presets</div>
+        <ul>
+          <li>12 built-in tunes, STABLE / EXPERIMENTAL tiers</li>
+          <li>Peak spark-advance clamp for turbo/boosted builds</li>
+          <li>Apply a single tune or a selected bundle in one click</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="sect" style="margin-top:0;">DTCs &amp; diffing</div>
+        <ul>
+          <li>View and selectively disable non-emissions DTCs, developer-unlock gated</li>
+          <li>Emissions-monitor codes are never editable</li>
+          <li>Changes tab: by-table diff or raw byte diff against the original</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Not affiliated with, endorsed by, or connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or trademark holders.</footer>
+<script src="js/backdrop.js"></script>
+</body>
+</html>
