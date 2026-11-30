@@ -56,6 +56,12 @@
   .appwin-menu span:hover { color: var(--ink); }
   .appwin-body { padding: 18px; }
   .appwin.minimized .appwin-menu, .appwin.minimized .appwin-body { display: none; }
+
+  .shotgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .shot { border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--panel-border); background: var(--well-fill); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { padding: 8px 12px; font-size: 13px; color: var(--faint); }
+  .shot figcaption strong { color: var(--ink); font-family: var(--font-semi); }
 </style>
 </head>
 <body>
@@ -271,6 +277,51 @@
           <li>Changes tab: by-table diff or raw byte diff against the original</li>
         </ul>
       </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Real screenshots, from the actual app</h2>
+    <p class="mute">
+      Everything above is a simulated look-alike with fake sample data. These seven are different:
+      real screenshots of the real desktop app, taken with a real Lexus IS300 <code>.cuw</code>
+      calibration loaded, one per screen/tab.
+    </p>
+    <div class="note amber">
+      Specific values that could help someone reverse-engineer the file format - the checksum
+      value, byte offsets, the exact CAL ID and filename, raw hex bytes, table addresses, and DTC
+      record offsets - are blacked out. UI layout, labels, and already-public information (like
+      standard OBD2 code names) are left visible.
+    </div>
+    <div class="shotgrid">
+      <figure class="shot">
+        <img src="assets/screens/overview.jpg" alt="Overview screen, real app, redacted" loading="lazy">
+        <figcaption><strong>Overview</strong> - vehicle/engine summary and known-file status</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/details.jpg" alt="Details screen, real app, redacted" loading="lazy">
+        <figcaption><strong>Details</strong> - CPU01/CPU02 header fields and CAL ID tools</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/hex.jpg" alt="Hex screen, real app, redacted" loading="lazy">
+        <figcaption><strong>Hex</strong> - byte-level view with inspector, find, and marks</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/tables.jpg" alt="Tables screen, real app, redacted" loading="lazy">
+        <figcaption><strong>Tables</strong> - a confirmed table as an editable grid</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/presets.jpg" alt="Presets screen, real app, redacted" loading="lazy">
+        <figcaption><strong>Presets</strong> - the spark-advance clamp and tune library</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/dtc.jpg" alt="DTCs screen, real app, redacted" loading="lazy">
+        <figcaption><strong>DTCs</strong> - fault code list, developer-unlock gated editing</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/screens/changes.jpg" alt="Changes screen, real app, redacted" loading="lazy">
+        <figcaption><strong>Changes</strong> - by-table diff against the original file</figcaption>
+      </figure>
     </div>
   </div>
 </main>
