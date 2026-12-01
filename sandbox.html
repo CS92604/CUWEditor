@@ -83,7 +83,7 @@
   .scale .bar { flex: 1; max-width: 220px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #2b63e0, #3fb0c7, #62d696, #e8d35a, #e06a3f); }
   .toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
   .toolbar input[type=text] { width: 70px; background: var(--well-fill); border: 1px solid var(--well-border); color: var(--ink); border-radius: var(--radius-control); padding: 6px 8px; font-family: var(--font-mono); font-size: 13px; }
-  .heatgrid { display: inline-grid; gap: 1px; background: var(--well-border); border: 1px solid var(--well-border); border-radius: var(--radius-panel); overflow: hidden; margin-bottom: 10px; user-select: none; }
+  .heatgrid { display: inline-grid; gap: 1px; background: var(--well-border); border: 1px solid var(--well-border); border-radius: var(--radius-panel); margin-bottom: 10px; user-select: none; max-width: 100%; overflow-x: auto; }
   .hcell { font-family: var(--font-mono); font-size: 11.5px; color: #10151f; display: flex; align-items: center; justify-content: center; padding: 7px 3px; cursor: pointer; min-width: 46px; }
   .hcell.sel { outline: 2px solid #fff; outline-offset: -2px; }
   .statusline { font-size: 12px; color: var(--faint); }
@@ -95,7 +95,7 @@
   .hexctl input[type=text] { width: 90px; background: var(--well-fill); border: 1px solid var(--well-border); color: var(--ink); border-radius: var(--radius-control); padding: 6px 8px; font-family: var(--font-mono); }
   .hexctl .mutetext { color: var(--faint); font-size: 12px; }
   .hexlayout { display: flex; gap: 12px; align-items: flex-start; }
-  .hexbody { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; }
+  .hexbody { flex: 1; min-width: 0; font-family: var(--font-mono); font-size: 12.5px; overflow-x: auto; }
   .hexhead, .hexrow { display: flex; gap: 0; white-space: pre; }
   .hexhead { color: var(--faint); margin-bottom: 4px; }
   .hexaddr { width: 78px; color: var(--faint); flex: none; }
@@ -105,6 +105,10 @@
   .hexascii { flex: none; margin-left: 10px; color: var(--beige); }
   .hexascii span.sel { background: var(--accent); color: #fff; border-radius: 2px; }
   .hexside { width: 220px; flex: none; }
+  @media (max-width: 700px) {
+    .hexlayout { flex-direction: column; }
+    .hexbody, .hexside { width: 100%; }
+  }
   .sidetabs { display: flex; gap: 4px; margin-bottom: 8px; }
   .sidetabs button { flex: 1; font-size: 12px; padding: 6px 4px; border-radius: var(--radius-control); border: 1px solid var(--panel-border); background: var(--well-fill); color: var(--beige); cursor: pointer; }
   .sidetabs button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
