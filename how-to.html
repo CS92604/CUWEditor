@@ -124,7 +124,7 @@
        five tabs:</p>
     <div class="panel">
       <div class="kv"><span class="k">Hex</span><span class="v">Byte-level view with a live inspector, find, marks, and tools - the ground truth underneath every table.</span></div>
-      <div class="kv"><span class="k">Tables</span><span class="v">Every known/confirmed table plus every auto-detected one, as editable grids, heatmaps, or 2D/3D graphs.</span></div>
+      <div class="kv"><span class="k">Tables</span><span class="v">Every known/confirmed table plus every auto-detected one, as editable grids, heatmaps, or 2D/3D graphs. Load your own custom definition file to add tables the app doesn't know about yet.</span></div>
       <div class="kv"><span class="k">Presets</span><span class="v">The peak spark-advance clamp and the built-in tune library - see the <a href="sandbox.html">live demo</a>.</span></div>
       <div class="kv"><span class="k">DTCs</span><span class="v">View and selectively disable fault codes, behind a separate developer unlock - track/off-road only.</span></div>
       <div class="kv"><span class="k">Changes</span><span class="v">Every cell that differs from the original file (or a file you compare against), by table or as raw bytes.</span></div>
@@ -142,6 +142,17 @@
     </div>
     <p class="mute">Email it to <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a>. See the
        <a href="support.html">Support</a> page for the submission-reward plan.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">Writing your own table definitions</div>
+    <p>Found a table the app doesn't know about? Write it up yourself in a plain-text <code>.cwdef</code>
+       file - address, size, type, scale, and axes - and load it from Tables &gt; Tools &gt;
+       "Load definitions...". Nothing you load is ever sent anywhere; it just adds to what you see
+       locally, and the app never exports its own built-in confirmed tables.</p>
+    <p class="mute">Grab <a href="assets/definitions/example_is300_style.cwdef">an example file</a> to see
+       the format in action - every address and number in it is invented, not pulled from a real
+       car, so it's safe to study but won't do anything useful on its own.</p>
   </div>
 </main>
 
