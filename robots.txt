@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cs92604.github.io/CUWEditor/sitemap.xml
+Sitemap: https://cuweditor.shop/sitemap.xml

@@ -5,9 +5,9 @@
 
   A table editor for Toyota's own calibration files.
 
-  [**Live site**](https://cs92604.github.io/CUWEditor/) &nbsp;·&nbsp;
-  [**Try the demo**](https://cs92604.github.io/CUWEditor/sandbox.html) &nbsp;·&nbsp;
-  [**Buy**](https://cs92604.github.io/CUWEditor/buy.html)
+  [**Live site**](https://cuweditor.shop/) &nbsp;·&nbsp;
+  [**Try the demo**](https://cuweditor.shop/sandbox.html) &nbsp;·&nbsp;
+  [**Buy**](https://cuweditor.shop/buy.html)
 </div>
 
 <br>
@@ -52,7 +52,7 @@ the app. CUWEditor itself shows everything in plain numbers.</sub>
 </p>
 
 Full workflow - what hardware you need, how TIS fits in, step by step - is on the
-[How to use it](https://cs92604.github.io/CUWEditor/how-to.html) page.
+[How to use it](https://cuweditor.shop/how-to.html) page.
 
 ## What you need
 
@@ -63,7 +63,7 @@ Full workflow - what hardware you need, how TIS fits in, step by step - is on th
 - **CUWEditor itself** - see [Pricing](#pricing) below
 
 Full details, links, and the step-by-step flash workflow are on the
-[How to use it](https://cs92604.github.io/CUWEditor/how-to.html) page.
+[How to use it](https://cuweditor.shop/how-to.html) page.
 
 <sub>Techstream keygen/bypass sites exist and some of them work - don't use them.
 Bypassing commercial software's licensing is unethical even when it works. Get a
@@ -84,20 +84,20 @@ files.
 <s>$120</s> **$50**, one time, per car (one set of CAL IDs) - a new car needs its
 own purchase. There's no automated checkout yet: email
 [cuweditor@gmail.com](mailto:cuweditor@gmail.com) to buy. Bulk/dealership pricing
-is available over email too. See [Buy](https://cs92604.github.io/CUWEditor/buy.html)
+is available over email too. See [Buy](https://cuweditor.shop/buy.html)
 for details.
 
 <sub>Discount: send a real `.cuw` from any Toyota or Lexus running a first-generation
 (Gen 1) Denso ECU - 1JZ/2JZ (any variant) is the current focus, but any other Gen 1
 Denso ECU car counts too - **before** buying and you get a discount on your license.
 Submission has to come in before the purchase - there's no retroactive discount for
-buying first. See [Support](https://cs92604.github.io/CUWEditor/support.html).</sub>
+buying first. See [Support](https://cuweditor.shop/support.html).</sub>
 
 ## Help it get there
 
 The thing that moves the roadmap fastest isn't code, it's data. Send in a real `.cuw`
 from a car this app doesn't support yet and you'll get a discount on a license for
-your trouble. See [Support](https://cs92604.github.io/CUWEditor/support.html) for
+your trouble. See [Support](https://cuweditor.shop/support.html) for
 what counts.
 
 ## Where it stands
@@ -105,7 +105,7 @@ what counts.
 Fully reverse-engineered, table by table, on one car so far: the **Lexus IS300**
 (2JZ-GE, Gen 1 Denso ECU). Next up is the rest of the 2JZ family - Supra, Aristo,
 Chaser, Cresta, Mark II, Soarer - then other Toyota engine families running the same
-generation of ECU. Details on [Roadmap](https://cs92604.github.io/CUWEditor/roadmap.html).
+generation of ECU. Details on [Roadmap](https://cuweditor.shop/roadmap.html).
 
 ## In this repo
 
@@ -128,4 +128,4 @@ Plain HTML/CSS/JS, no build step, served with GitHub Pages.
 <sub>Independent reverse-engineering project. Not affiliated with, endorsed by, or
 connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or
 trademark holders. Off-road / closed-course use only - see
-<a href="https://cs92604.github.io/CUWEditor/terms.html">Terms</a>.</sub>
+<a href="https://cuweditor.shop/terms.html">Terms</a>.</sub>
