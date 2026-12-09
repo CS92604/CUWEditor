@@ -64,7 +64,9 @@
         <option value="minivci">Mini VCI J2534 (cheapest, ~$30-60)</option>
         <option value="godiag">Godiag GD101 (~$40-60)</option>
         <option value="vcx">VXDIAG VCX Nano Toyota (~$90)</option>
-        <option value="mongoose">Mongoose Pro Toyota (official, ~$500)</option>
+        <option value="rlink">TOPDON RLink J2534 (Toyota-approved, ~$225-300)</option>
+        <option value="mongoose">Mongoose Pro / Mongoose-Plus (Toyota-approved, ~$500+)</option>
+        <option value="others">Other Toyota-approved devices (expensive)</option>
       </select>
     </div>
 
@@ -118,15 +120,41 @@
       </div>
     </div>
 
+    <div class="cable" data-id="rlink">
+      <h3>TOPDON RLink J2534 <span class="badge green">On Toyota's approved list</span></h3>
+      <p>Named as a validated device on Toyota's J2534 reprogramming page, and the cheapest of the Toyota-approved options. Retailer listings say it covers ISO 9141 and ISO 14230 (K-line); that is a seller claim, not a Toyota test of K-line on this ECU. Do not confuse it with the RLink Lite, which is a different, more expensive product.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.batterymart.com/p-j2534-topdon-rlink-pass-thru.html" target="_blank" rel="noopener">Battery Mart</a>
+        <a class="btn" href="https://www.amazon.com/s?k=topdon+rlink+j2534" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=topdon+rlink+j2534" target="_blank" rel="noopener">eBay</a>
+      </div>
+    </div>
+
     <div class="cable" data-id="mongoose">
-      <h3>Mongoose Pro Toyota <span class="badge green">Toyota-backed</span></h3>
-      <p>The J2534 interface Toyota itself points to for Techstream. Works, but costs several times a budget cable. Only worth it if you want the officially supported route.</p>
+      <h3>Mongoose Pro / Mongoose-Plus MFC3 <span class="badge green">Toyota's own pick</span></h3>
+      <p>The interface Toyota sells in its own Techstream Lite kit and the only one it recommends for full diagnostics. Both Mongoose Pro and Mongoose-Plus MFC3 are on Toyota's approved list. Works, but costs several times a budget cable.</p>
       <div class="links">
         <a class="btn primary" href="https://www.amazon.com/s?k=drew+technologies+mongoose+pro+toyota" target="_blank" rel="noopener">Amazon</a>
         <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=mongoose+pro+toyota+j2534" target="_blank" rel="noopener">eBay</a>
       </div>
     </div>
 
+    <div class="cable" data-id="others">
+      <h3>Other Toyota-approved devices <span class="badge green">Approved, but pricey</span></h3>
+      <p>Toyota's reprogramming chart also lists: Bosch Flasher LT-Import, Flasher PRO and Mastertech VCI; Dearborn Group VSI-2534; Drew CarDAQ Plus and CarDAQ-Plus 3 (new ~$1,800+); Mongoose MFC; Snap-on Pass Thru Pro II; Autel MaxiFlash Elite (~$1,200). Older units (VSI-2534, CarDAQ Plus, Mongoose MFC, Bosch Flasher) turn up used for far less.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.ebay.com/sch/i.html?_nkw=vsi-2534+j2534" target="_blank" rel="noopener">eBay: VSI-2534</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=cardaq+plus+j2534" target="_blank" rel="noopener">eBay: CarDAQ Plus</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=bosch+flasher+j2534" target="_blank" rel="noopener">eBay: Bosch Flasher</a>
+      </div>
+    </div>
+      <div class="links">
+        <a class="btn primary" href="https://www.amazon.com/s?k=drew+technologies+mongoose+pro+toyota" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=mongoose+pro+toyota+j2534" target="_blank" rel="noopener">eBay</a>
+      </div>
+    </div>
+
+    <div class="note green"><strong>What Toyota itself says.</strong> Toyota's TIS pages list a set of J2534 devices approved for <em>reprogramming</em> (which is what the Calibration Update Wizard does): Bosch Flasher, Dearborn VSI-2534, Drew CarDAQ and Mongoose, Snap-on Pass Thru Pro II, and in newer lists Mongoose-Plus MFC3, CarDAQ-Plus 3, Autel MaxiFlash Elite and TOPDON RLink. Toyota says other J2534 devices will "likely" work but are not tested. <strong>The Tactrix OpenPort 2.0, Mini VCI, Godiag and VXDIAG are not on Toyota's list.</strong> The OpenPort is "known good" here only because it has been used successfully with this workflow.</div>
     <p class="mute" style="margin-top:14px">Links are marketplace searches, not specific listings, because individual listings come and go and quality varies by seller. Prices are rough and change. Check seller reviews, and never judge a cable by price alone.</p>
     <div class="note amber">Cable compatibility with this ECU is anecdotal for everything except the OpenPort 2.0. If you confirm another cable works (or fails), email <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a> with the model and firmware and this list will be updated.</div>
   </div>
