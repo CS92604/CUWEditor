@@ -59,8 +59,8 @@
     <div class="pick">
       <label for="cablePick" class="mute">Cable:</label>
       <select id="cablePick">
-        <option value="openport">Tactrix OpenPort 2.0 (known good, ~$180)</option>
-        <option value="clone">OpenPort 2.0 clone (cheap, one unit confirmed)</option>
+        <option value="openport">Tactrix OpenPort 2.0 (genuine, ~$180)</option>
+        <option value="clone">OpenPort 2.0 clone (~$10, works for the developer)</option>
         <option value="minivci">Mini VCI J2534 (cheapest, ~$30-60)</option>
         <option value="godiag">Godiag GD101 (~$40-60)</option>
         <option value="vcx">VXDIAG VCX Nano Toyota (~$90)</option>
@@ -71,8 +71,8 @@
     </div>
 
     <div class="cable show" data-id="openport">
-      <h3>Tactrix OpenPort 2.0 <span class="badge green">Known good</span></h3>
-      <p>The cable this workflow was built and tested around. K-line works. Buy the real one from the maker, or from a seller you trust, since clones of this exact model exist (next option).</p>
+      <h3>Tactrix OpenPort 2.0 <span class="badge green">Reported to work</span></h3>
+      <p>The genuine Tactrix cable. The developer has not tested a genuine unit, only the clone below, but the clone presents as this device and works with its driver. Buy the real one from the maker, or from a seller you trust, since clones of this exact model exist (next option).</p>
       <div class="links">
         <a class="btn primary" href="https://www.tactrix.com/" target="_blank" rel="noopener">Tactrix (official)</a>
         <a class="btn" href="https://www.amazon.com/s?k=tactrix+openport+2.0" target="_blank" rel="noopener">Amazon</a>
@@ -81,8 +81,8 @@
     </div>
 
     <div class="cable" data-id="clone">
-      <h3>OpenPort 2.0 clone <span class="badge amber">One unit confirmed</span></h3>
-      <p>Looks like an OpenPort and costs a fraction of one. The developer's own cable is a clone and has worked, but that is one unit, not a guarantee. Cheap clones have been reported to drop the connection mid-write, which is the worst moment for it on a live ECU flash. Have a backup ECU in mind before trying one.</p>
+      <h3>OpenPort 2.0 clone <span class="badge green">Works for the developer</span></h3>
+      <p>Looks like an OpenPort and costs a fraction of one. The developer's own $10 clone works fine for this workflow, but that is one unit, not a guarantee. Cheap clones have been reported to drop the connection mid-write, which is the worst moment for it on a live ECU flash. Have a backup ECU in mind before trying one.</p>
       <div class="links">
         <a class="btn primary" href="https://www.aliexpress.com/wholesale?SearchText=openport+2.0+j2534" target="_blank" rel="noopener">AliExpress</a>
         <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=openport+2.0+j2534+clone" target="_blank" rel="noopener">eBay</a>
@@ -154,7 +154,7 @@
       </div>
     </div>
 
-    <div class="note green"><strong>What Toyota itself says.</strong> Toyota's TIS pages list a set of J2534 devices approved for <em>reprogramming</em> (which is what the Calibration Update Wizard does): Bosch Flasher, Dearborn VSI-2534, Drew CarDAQ and Mongoose, Snap-on Pass Thru Pro II, and in newer lists Mongoose-Plus MFC3, CarDAQ-Plus 3, Autel MaxiFlash Elite and TOPDON RLink. Toyota says other J2534 devices will "likely" work but are not tested. <strong>The Tactrix OpenPort 2.0, Mini VCI, Godiag and VXDIAG are not on Toyota's list.</strong> The OpenPort is "known good" here only because it has been used successfully with this workflow.</div>
+    <div class="note green"><strong>What Toyota itself says.</strong> Toyota's TIS pages list a set of J2534 devices approved for <em>reprogramming</em> (which is what the Calibration Update Wizard does): Bosch Flasher, Dearborn VSI-2534, Drew CarDAQ and Mongoose, Snap-on Pass Thru Pro II, and in newer lists Mongoose-Plus MFC3, CarDAQ-Plus 3, Autel MaxiFlash Elite and TOPDON RLink. Toyota says other J2534 devices will "likely" work but are not tested. <strong>The Tactrix OpenPort 2.0, Mini VCI, Godiag and VXDIAG are not on Toyota's list.</strong> The OpenPort clone is marked as working only because the developer has used one successfully with this workflow.</div>
     <p class="mute" style="margin-top:14px">Links are marketplace searches, not specific listings, because individual listings come and go and quality varies by seller. Prices are rough and change. Check seller reviews, and never judge a cable by price alone.</p>
     <div class="note amber">Cable compatibility with this ECU is anecdotal for everything except the OpenPort 2.0. If you confirm another cable works (or fails), email <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a> with the model and firmware and this list will be updated.</div>
   </div>
