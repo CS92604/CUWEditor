@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping List - Everything You Need to Tune a Toyota ECU with CUWEditor</title>
+<meta name="description" content="Everything needed to edit and reflash a Gen 1 Denso Toyota/Lexus ECU: a J2534 cable (budget options compared), Techstream, TIS, a battery maintainer, and CUWEditor.">
+<link rel="canonical" href="https://cuweditor.shop/shopping.html">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="css/theme.css">
+<style>
+  .pick { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0 14px; }
+  .pick select { flex: 1; min-width: 240px; background: var(--well-fill); border: 1px solid var(--well-border); color: var(--ink); border-radius: var(--radius-control); padding: 9px 12px; font-size: 14px; font-family: var(--font-ui); }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .badge { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid; margin-left: 8px; vertical-align: middle; }
+  .badge.green { color: var(--green); border-color: rgba(98,214,150,.5); background: rgba(98,214,150,.12); }
+  .badge.amber { color: var(--amber); border-color: rgba(247,184,75,.5); background: rgba(247,184,75,.12); }
+  .item { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .item:last-child { border-bottom: none; }
+  .item h3 { margin-bottom: 4px; }
+  .item p { margin: 4px 0; }
+  .cable { display: none; }
+  .cable.show { display: block; }
+</style>
+</head>
+<body>
+<canvas class="bg" id="bg" width="96" height="60"></canvas>
+
+<div class="topbar">
+  <div class="topbar-card">
+    <img class="logo-mark" src="assets/icon-64.png" alt="CUWEditor icon">
+    <div class="brand">CUWEditor</div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="how-to.html">How to use</a>
+      <a href="shopping.html" class="active">Shopping list</a>
+      <a href="sandbox.html">Try it</a>
+      <a href="roadmap.html">Roadmap</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a href="buy.html" class="buy-cta">Buy</a>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="card">
+    <h1>Shopping list</h1>
+    <p class="mute">Everything you need to edit your ECU with CUWEditor and flash it back. Four things are the real cost: a cable, Toyota's own software access, a way to keep the car's battery steady, and CUWEditor itself. See <a href="how-to.html">How to use</a> for the full workflow.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">1. A J2534 cable</div>
+    <p>The cable is the only hardware that talks to the car. Techstream and the Calibration Update Wizard
+       need a <strong>J2534</strong> pass-through device, and this ECU family is <strong>K-line</strong>
+       (ISO 9141), so the cable must support K-line, not only CAN. Pick one below.</p>
+
+    <div class="pick">
+      <label for="cablePick" class="mute">Cable:</label>
+      <select id="cablePick">
+        <option value="openport">Tactrix OpenPort 2.0 (known good, ~$180)</option>
+        <option value="clone">OpenPort 2.0 clone (cheap, one unit confirmed)</option>
+        <option value="minivci">Mini VCI J2534 (cheapest, ~$30-60)</option>
+        <option value="godiag">Godiag GD101 (~$40-60)</option>
+        <option value="vcx">VXDIAG VCX Nano Toyota (~$90)</option>
+        <option value="mongoose">Mongoose Pro Toyota (official, ~$500)</option>
+      </select>
+    </div>
+
+    <div class="cable show" data-id="openport">
+      <h3>Tactrix OpenPort 2.0 <span class="badge green">Known good</span></h3>
+      <p>The cable this workflow was built and tested around. K-line works. Buy the real one from the maker, or from a seller you trust, since clones of this exact model exist (next option).</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.tactrix.com/" target="_blank" rel="noopener">Tactrix (official)</a>
+        <a class="btn" href="https://www.amazon.com/s?k=tactrix+openport+2.0" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=tactrix+openport+2.0" target="_blank" rel="noopener">eBay</a>
+      </div>
+    </div>
+
+    <div class="cable" data-id="clone">
+      <h3>OpenPort 2.0 clone <span class="badge amber">One unit confirmed</span></h3>
+      <p>Looks like an OpenPort and costs a fraction of one. The developer's own cable is a clone and has worked, but that is one unit, not a guarantee. Cheap clones have been reported to drop the connection mid-write, which is the worst moment for it on a live ECU flash. Have a backup ECU in mind before trying one.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.aliexpress.com/wholesale?SearchText=openport+2.0+j2534" target="_blank" rel="noopener">AliExpress</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=openport+2.0+j2534+clone" target="_blank" rel="noopener">eBay</a>
+        <a class="btn" href="https://www.amazon.com/s?k=openport+2.0+j2534" target="_blank" rel="noopener">Amazon</a>
+      </div>
+    </div>
+
+    <div class="cable" data-id="minivci">
+      <h3>Mini VCI J2534 <span class="badge amber">Unconfirmed</span></h3>
+      <p>The usual cheap Techstream cable. Buyers report K-line works on firmware <strong>1.4.1</strong> units and is buggy on the newer <strong>2.0.4</strong> clones, so ask the seller which firmware before buying. Not tested with CUWEditor's workflow yet.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.ebay.com/sch/i.html?_nkw=mini+vci+j2534+toyota+techstream" target="_blank" rel="noopener">eBay</a>
+        <a class="btn" href="https://www.aliexpress.com/wholesale?SearchText=mini+vci+j2534+toyota" target="_blank" rel="noopener">AliExpress</a>
+        <a class="btn" href="https://www.amazon.com/s?k=mini+vci+j2534+toyota+techstream" target="_blank" rel="noopener">Amazon</a>
+      </div>
+    </div>
+
+    <div class="cable" data-id="godiag">
+      <h3>Godiag GD101 <span class="badge amber">Unconfirmed</span></h3>
+      <p>A small J2534 box whose spec sheet lists ISO 9141 and ISO 14230 (K-line). No independent Toyota flash report found. Treat as an experiment.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.amazon.com/s?k=godiag+gd101+j2534" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=godiag+gd101+j2534" target="_blank" rel="noopener">eBay</a>
+        <a class="btn" href="https://www.aliexpress.com/wholesale?SearchText=godiag+gd101+j2534" target="_blank" rel="noopener">AliExpress</a>
+      </div>
+    </div>
+
+    <div class="cable" data-id="vcx">
+      <h3>VXDIAG VCX Nano Toyota <span class="badge amber">Risky on older cars</span></h3>
+      <p>Good on newer CAN Toyotas, with WiFi. K-line support is only partial: reports say it works better on 2005 and newer, and fails on some 2002-2003 cars. If your car is a 2003-era Gen 1 ECU, pick another cable.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.amazon.com/s?k=vxdiag+vcx+nano+toyota" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=vxdiag+vcx+nano+toyota" target="_blank" rel="noopener">eBay</a>
+        <a class="btn" href="https://www.aliexpress.com/wholesale?SearchText=vxdiag+vcx+nano+toyota" target="_blank" rel="noopener">AliExpress</a>
+      </div>
+    </div>
+
+    <div class="cable" data-id="mongoose">
+      <h3>Mongoose Pro Toyota <span class="badge green">Toyota-backed</span></h3>
+      <p>The J2534 interface Toyota itself points to for Techstream. Works, but costs several times a budget cable. Only worth it if you want the officially supported route.</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.amazon.com/s?k=drew+technologies+mongoose+pro+toyota" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=mongoose+pro+toyota+j2534" target="_blank" rel="noopener">eBay</a>
+      </div>
+    </div>
+
+    <p class="mute" style="margin-top:14px">Links are marketplace searches, not specific listings, because individual listings come and go and quality varies by seller. Prices are rough and change. Check seller reviews, and never judge a cable by price alone.</p>
+    <div class="note amber">Cable compatibility with this ECU is anecdotal for everything except the OpenPort 2.0. If you confirm another cable works (or fails), email <a href="mailto:cuweditor@gmail.com">cuweditor@gmail.com</a> with the model and firmware and this list will be updated.</div>
+  </div>
+
+  <div class="card">
+    <div class="sect">2. Toyota Techstream + Calibration Update Wizard</div>
+    <p>Techstream (18.0.0.3 in this workflow) and the Calibration Update Wizard (<code>Cuw.exe</code>, 8.35.0.1) are Toyota's own software. CUWEditor does not include them and does not flash anything itself. Toyota's wizard does the real write.</p>
+    <div class="note red"><strong>Techstream disclaimer.</strong> Buy a real Techstream subscription from Toyota. Do not use keygens, cracked installers, or "free activation" downloads, even if they appear to work. Bypassing Toyota's licensing is unethical and possibly illegal, and untrusted installers are a common way to get malware onto the laptop you plug into your car. CUWEditor is not affiliated with Toyota and does not provide, endorse, or support any cracked software. TIS and Techstream are two separate things and need separate access.</div>
+    <p><a class="btn primary" href="https://techinfo.toyota.com/" target="_blank" rel="noopener">Toyota TIS - example site (techinfo.toyota.com)</a></p>
+    <p class="mute">Toyota's official portal for Techstream, repair manuals, wiring diagrams and calibration files. Subscription terms and prices are set by Toyota and change, so check the site for the current options.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">3. A .cuw file for your car</div>
+    <p>A short TIS subscription (a 2-day pass has been about $30) provides the calibration file matched to your car's CAL ID. Apply Toyota's latest official update first, then take that updated file as your unmodified baseline. While you have access, download the manuals, wiring diagrams and bulletins for your car too.</p>
+  </div>
+
+  <div class="card">
+    <div class="sect">4. The rest of the kit</div>
+    <div class="item">
+      <h3>Windows laptop</h3>
+      <p>Runs Techstream and the wizard. Fully charged, with sleep and auto-update turned off for the whole flash.</p>
+    </div>
+    <div class="item">
+      <h3>Battery maintainer or charger</h3>
+      <p>Keep the car's battery at a steady voltage during the write. A flash that loses power can leave the ECU dead. Any decent bench charger or maintainer that can hold a stable voltage works.</p>
+      <div class="links">
+        <a class="btn" href="https://www.amazon.com/s?k=12v+battery+maintainer+power+supply+ecu+flash" target="_blank" rel="noopener">Amazon</a>
+        <a class="btn" href="https://www.ebay.com/sch/i.html?_nkw=12v+battery+maintainer+ecu+programming" target="_blank" rel="noopener">eBay</a>
+      </div>
+    </div>
+    <div class="item">
+      <h3>A spare ECU (recommended)</h3>
+      <p>Nothing here is proven safe on real hardware beyond a few cars. A spare, same part number, turns a bad flash from a disaster into an inconvenience.</p>
+    </div>
+    <div class="item">
+      <h3>CUWEditor</h3>
+      <p>The editor itself. See <a href="buy.html">Buy</a>.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="mute">Affiliate note: none of these links are affiliate links. Not affiliated with Tactrix, Toyota, or any seller listed. Flash at your own risk; see <a href="terms.html">Terms</a>.</p>
+  </div>
+</main>
+
+<footer>Not affiliated with, endorsed by, or connected to Toyota Motor Corporation, Lexus, Denso, or any of their subsidiaries or trademark holders.</footer>
+<script src="js/backdrop.js"></script>
+<script>
+  (function () {
+    var sel = document.getElementById('cablePick');
+    var cards = document.querySelectorAll('.cable');
+    function show() {
+      for (var i = 0; i < cards.length; i++) {
+        cards[i].classList.toggle('show', cards[i].getAttribute('data-id') === sel.value);
+      }
+    }
+    sel.addEventListener('change', show);
+    show();
+  })();
+</script>
+</body>
+</html>
