@@ -30,7 +30,7 @@ can actually read and edit, instead of a hex dump.
 
 This repo is the project's site: a static page describing the app, a sandbox you can
 click around in your browser, and the buy page. The app itself is a Windows desktop
-download.
+program, sold directly by email.
 
 <br>
 
@@ -88,9 +88,8 @@ get the `.cuw` matched to your vehicle/CAL ID.
 ## Pricing
 
 CUWEditor is a **Windows desktop app** - no account, no subscription.
-It runs as a free trial out of the box so you can explore the UI on a sample file;
-a one-time purchase unlocks opening, editing, and exporting your own real `.cuw`
-files.
+It opens, edits, and exports your own real `.cuw` files. There is no trial
+download - try the [sandbox](https://cuweditor.shop/sandbox.html) instead.
 
 <s>$120</s> **$50**, one time, per car (one set of CAL IDs) - a new car needs its
 own purchase. There's no automated checkout yet: email
