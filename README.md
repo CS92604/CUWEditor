@@ -5,12 +5,23 @@
 
   A table editor for Toyota's own calibration files.
 
+  [**Watch the demo**](https://youtu.be/LPIzgVnDkFo) &nbsp;·&nbsp;
   [**Live site**](https://cuweditor.shop/) &nbsp;·&nbsp;
   [**Try the demo**](https://cuweditor.shop/sandbox.html) &nbsp;·&nbsp;
   [**Buy**](https://cuweditor.shop/buy.html)
 </div>
 
 <br>
+
+<p align="center">
+  <a href="https://youtu.be/LPIzgVnDkFo">
+    <img src="assets/video-thumb.jpg" width="80%" alt="Watch the CUWEditor demo video on YouTube">
+  </a>
+  <br>
+  <a href="https://youtu.be/LPIzgVnDkFo"><strong>▶ Watch the 72 second demo</strong></a>
+  <br>
+  <sub>All table values shown are dummy data.</sub>
+</p>
 
 CUWEditor opens a real Toyota/Lexus `.cuw` calibration file - the same container TIS
 hands you for your car, and the one the Calibration Update Wizard flashes back - and
