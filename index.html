@@ -106,10 +106,26 @@
     },
     {
       "@type": "Question",
-      "name": "I have a 2004 IS300 but TIS only has a 2002 calibration. What do I do?",
+      "name": "Can I make live changes while the engine is running?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Generally, Toyota's calibrations exist for the generation. On the IS300, a 2002 calibration will work on a 2001 up to the last model year. The same logic should apply to basically every other car."
+        "text": "No. CUWEditor is not a live tuning tool. You edit the calibration file on your computer, export it, and flash it to the ECU. Every change needs a new flash."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I download the file from my ECU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CUWEditor does not read the ECU, it only works with .cuw files. Get the calibration file for your car from Toyota TIS, edit it, then flash it in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which IS300 years are covered? Is it only the 2002 sedan and wagon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All IS300 years, 2001 to 2005. The 2002 calibration is the one used for 2002, 2003, 2004 and 2005, and it also goes on a 2001, which it was made to improve on. So if TIS only shows a 2002 calibration for your 2004, that is the right one."
       }
     }
   ]
@@ -304,8 +320,12 @@
     <p>I have tried many times to intentionally brick an ECU, and Techstream has always been able to recover it. Even when a write failed terribly, Techstream recovered it. That is my own testing, not a guarantee - see <a href="terms.html">Terms</a>.</p>
     <h3>What if I mess up my tune or ECU?</h3>
     <p>Anything done can be reverted by flashing back to the stock file - it cannot undo mechanical damage from a bad tune.</p>
-    <h3>I have a 2004 IS300 but TIS only has a 2002 calibration. What do I do?</h3>
-    <p>Generally, Toyota's calibrations exist for the generation. On the IS300, a 2002 calibration will work on a 2001 up to the last model year. The same logic should apply to basically every other car.</p>
+    <h3>Can I make live changes while the engine is running?</h3>
+    <p>No. CUWEditor is not a live tuning tool. You edit the calibration file on your computer, export it, and flash it to the ECU. Every change needs a new flash.</p>
+    <h3>Can I download the file from my ECU?</h3>
+    <p>No. CUWEditor does not read the ECU, it only works with .cuw files. Get the calibration file for your car from Toyota TIS, edit it, then flash it in.</p>
+    <h3>Which IS300 years are covered? Is it only the 2002 sedan and wagon?</h3>
+    <p>All IS300 years, 2001 to 2005. The 2002 calibration is the one used for 2002, 2003, 2004 and 2005, and it also goes on a 2001, which it was made to improve on. So if TIS only shows a 2002 calibration for your 2004, that is the right one.</p>
   </div>
 
   <div class="card">
