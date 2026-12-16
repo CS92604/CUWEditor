@@ -51,7 +51,6 @@
   .switch .knob { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--faint); transition: left 0.15s, background 0.15s; }
   .switch.on { background: var(--accent); border-color: var(--accent); }
   .switch.on .knob { left: 17px; background: #fff; }
-  .devtoggle { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--amber); }
 
   /* ---- Editor sub-bar: CPU toggle + Undo/Redo/More ---- */
   .editorbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; flex-wrap: wrap; }
@@ -203,7 +202,7 @@
           <div class="ctrlbox" title="Loaded file / CAL ID (demo, redacted here same as in real screenshots)"></div>
           <button class="smallbtn" onclick="toast('Sandbox demo - the real list shows every CUW you have confirmed table names for.')">&#x25A2; Confirmed CUWs</button>
           <button class="smallbtn" onclick="toast('Sandbox demo - the real app opens an in-app walkthrough here.')">? How to use</button>
-          <span id="devSlot"></span>
+          <button class="iconbtn" onclick="toast('Sandbox demo - nothing to configure here.')">&#9881;</button>
           <div class="switchrow"><div class="switch" id="motionSwitch" title="Toggle backdrop motion"><div class="knob"></div></div>Motion</div>
           <button class="btn primary" style="padding:7px 14px;" onclick="toast('Sandbox demo - nothing to export, there is no real file loaded.')">Export</button>
         </div>
@@ -419,7 +418,7 @@
             <button class="btn primary" id="applyClampBtn">Apply peak clamp</button>
 
             <h3 style="margin-top:24px;">Tune library</h3>
-            <p class="mute">Built-in <code>.cwtune</code> bundles, same mechanism as "Apply tune preset" on the Tables screen. Each only touches tables THIS file's own Tables screen resolves - a table not present here is skipped, never guessed. A few touch DTC records too, gated by the same developer unlock as the DTCs screen. None of these have been run on a dyno or a real car; read the description and the exact edits before trusting a number. Tick a few and "Apply selected" to combine them, or use a tune's own "Apply now" for just that one.</p>
+            <p class="mute">Built-in <code>.cwtune</code> bundles, same mechanism as "Apply tune preset" on the Tables screen. Each only touches tables THIS file's own Tables screen resolves - a table not present here is skipped, never guessed. A few touch DTC records too. None of these have been run on a dyno or a real car; read the description and the exact edits before trusting a number. Tick a few and "Apply selected" to combine them, or use a tune's own "Apply now" for just that one.</p>
             <div class="sect">STABLE (demo)</div>
             <div class="panel">
               <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
@@ -452,7 +451,7 @@
             <div class="note amber" style="margin-top:0;">Disabling DTCs changes how this ECU reports faults. For track / off-road use only.</div>
             <div class="aboutbox">
               <a href="#" onclick="return toggleHow(event)">&#x25B8; How disabling works</a>
-              <div id="howBody" style="display:none; margin-top:6px; color:var(--faint);">Each row is one DTC record found in this file. Unchecking a row disables that code's reporting; locked rows are emissions-monitor codes and can't be disabled at all, on-device developer unlock or not. Every change here shows up on the Changes tab.</div>
+              <div id="howBody" style="display:none; margin-top:6px; color:var(--faint);">Each row is one DTC record found in this file. Unchecking a row disables that code's reporting; locked rows are emissions-monitor codes and can't be disabled. Every change here shows up on the Changes tab.</div>
             </div>
             <div class="dtchead">
               <input type="text" id="dtcFilter" placeholder="code or name">
@@ -516,8 +515,8 @@
       <div class="panel">
         <div class="sect" style="margin-top:0;">DTCs &amp; diffing</div>
         <ul>
-          <li>View and selectively disable non-emissions DTCs, developer-unlock gated</li>
-          <li>Emissions-monitor codes are never editable</li>
+          <li>View and selectively disable non-emissions DTCs</li>
+          <li>Emissions-monitor codes are locked</li>
           <li>Changes tab: by-table diff or raw byte diff against the original</li>
         </ul>
       </div>
@@ -562,7 +561,7 @@
       </figure>
       <figure class="shot">
         <img src="assets/screens/dtc.jpg" alt="DTCs screen, real app, sensitive data scrambled" loading="lazy">
-        <figcaption><strong>DTCs</strong> - fault code list, developer-unlock gated editing</figcaption>
+        <figcaption><strong>DTCs</strong> - fault code list, non-emissions editing</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/screens/changes.jpg" alt="Changes screen, real app, sensitive data scrambled" loading="lazy">
@@ -616,22 +615,12 @@
     if (b.dataset.cpu === '2') toast('Sandbox demo - only CPU01 has simulated data here.');
   }));
 
-  // ---- Dev toggle shown only while DTCs/Changes sub-tab is open ----
-  const devSlot = document.getElementById('devSlot');
-  const gearHtml = '<button class="iconbtn" onclick="toast(\'Sandbox demo - nothing to configure here.\')">&#9881;</button>';
-  const devHtml = '<div class="devtoggle"><div class="switch" id="devSwitch"><div class="knob"></div></div>Dev</div>';
-  function setDevSlot(showDev) {
-    devSlot.innerHTML = showDev ? devHtml : gearHtml;
-    if (showDev) mkSwitch(document.getElementById('devSwitch'), on => toast(on ? 'Developer unlock on (sandbox) - non-emissions DTC edits allowed' : 'Developer unlock off'));
-  }
-  setDevSlot(false);
 
   // ---- editor sub-tabs ----
   function selectSub(name) {
     document.querySelectorAll('#subtabrow .btn').forEach(b => b.classList.toggle('primary', b.dataset.sub === name));
     document.querySelectorAll('.subpane').forEach(p => p.classList.remove('active'));
     document.getElementById('sub-' + name).classList.add('active');
-    setDevSlot(name === 'dtc' || name === 'changes');
   }
   document.querySelectorAll('#subtabrow .btn').forEach(b => b.addEventListener('click', () => selectSub(b.dataset.sub)));
 

@@ -117,7 +117,7 @@
     <p>1. In TIS, obtain the <code>.cuw</code> calibration file matching your ECU's current CAL ID
        (identified via Techstream over the OpenPort cable).</p>
     <p>2. Open CUWEditor on your computer and open that <code>.cuw</code> file. A progress bar shows each real step as the app reads it.</p>
-    <p>3. Edit tables (fuel, ignition, VVT and so on), try a built-in tune from Presets, or unlock DTC editing - off-road/track use only, see the <a href="terms.html">Terms</a> page.</p>
+    <p>3. Edit tables (fuel, ignition, VVT and so on), try a built-in tune from Presets, or turn off unwanted non-emissions fault codes - off-road/track use only, see the <a href="terms.html">Terms</a> page.</p>
     <p>4. Export the edited file. CUWEditor writes a new <code>.cuw</code> with your changes and the checksums rebalanced to match.</p>
     <p>5. Load that exported <code>.cuw</code> into the Calibration Update Wizard (Cuw.exe) and
        flash it to the car exactly like you would a stock Toyota calibration update.</p>
@@ -136,7 +136,7 @@
       <div class="kv"><span class="k">Hex</span><span class="v">Byte-level view with a live inspector, find, marks, and tools - the ground truth underneath every table.</span></div>
       <div class="kv"><span class="k">Tables</span><span class="v">Every known/confirmed table plus every auto-detected one, as editable grids, heatmaps, or 2D/3D graphs. Load your own custom definition file to add tables the app doesn't know about yet.</span></div>
       <div class="kv"><span class="k">Presets</span><span class="v">The peak spark-advance clamp and the built-in tune library - see the <a href="#video">demo video</a>.</span></div>
-      <div class="kv"><span class="k">DTCs</span><span class="v">View and selectively disable fault codes, behind a separate developer unlock - track/off-road only.</span></div>
+      <div class="kv"><span class="k">DTCs</span><span class="v">View and selectively disable non-emissions fault codes. Emissions codes are locked. Track/off-road only.</span></div>
       <div class="kv"><span class="k">Changes</span><span class="v">Every cell that differs from the original file (or a file you compare against), by table or as raw bytes.</span></div>
     </div>
     <p>Want to see all of it without downloading anything? <a href="#video">Watch the 72 second demo video</a>.</p>

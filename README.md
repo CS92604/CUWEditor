@@ -51,7 +51,7 @@ the app. CUWEditor itself shows everything in plain numbers.</sub>
 - A hex view with a live inspector, find, and marks, for when you want to check the raw bytes behind a table
 - An auto table finder that scores unlabeled tables against a library of known ones
 - 12 built-in tunes you can apply with one click, split into **stable** (confirmed, low-risk) and **experimental** tiers
-- A DTC editor, gated behind a separate unlock, for off-road/track use
+- A DTC editor for non-emissions codes (emissions codes are locked), for off-road/track use
 - A diff view showing every cell you've changed, by table or as raw bytes
 - Export rebalances the file's checksum automatically
 
