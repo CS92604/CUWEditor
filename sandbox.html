@@ -85,6 +85,7 @@
   .toolbar input[type=text] { width: 70px; background: var(--well-fill); border: 1px solid var(--well-border); color: var(--ink); border-radius: var(--radius-control); padding: 6px 8px; font-family: var(--font-mono); font-size: 13px; }
   .heatgrid { display: inline-grid; gap: 1px; background: var(--well-border); border: 1px solid var(--well-border); border-radius: var(--radius-panel); margin-bottom: 10px; user-select: none; max-width: 100%; overflow-x: auto; }
   .hcell { font-family: var(--font-mono); font-size: 11.5px; color: #10151f; display: flex; align-items: center; justify-content: center; padding: 7px 3px; cursor: pointer; min-width: 46px; }
+  .haxis { font-family: var(--font-mono); font-size: 11px; font-weight: bold; color: var(--beige); background: var(--well-fill); display: flex; align-items: center; justify-content: center; padding: 6px; white-space: nowrap; }
   .hcell.sel { outline: 2px solid #fff; outline-offset: -2px; }
   .statusline { font-size: 12px; color: var(--faint); }
   .aboutbox { font-size: 13px; color: var(--beige); margin: 8px 0 12px; }
@@ -401,7 +402,7 @@
             </div>
             <div class="heatgrid" id="heatgrid"></div>
             <div class="graphwrap" id="graphWrap" style="display:none;"></div>
-            <div class="statusline">Click or drag to select one or more cells, then use Selection or Smooth above. Step + / Step - nudge by this table's native step size.</div>
+            <div class="statusline">Rows: engine speed (rpm). Columns: engine load (%). Click or drag to select one or more cells, then use Selection or Smooth above. Step + / Step - nudge by this table's native step size.</div>
           </div>
 
           <!-- PRESETS -->
@@ -662,17 +663,20 @@
   const tables = [
     {
       id: 't1', category: 'INJECTION', title: 'Injection enrichment in open loop mode at part load (DEMO)', unit: 'x (multiplier)',
-      about: 'Multiplies the base injection pulse width at part load, by RPM (columns) and load bin (rows). Demo data only - shape and range are made up for this page.',
+      about: 'Multiplies the base injection pulse width at part load, by engine speed (rows, rpm) and engine load (columns, %). Demo data only - shape and range are made up for this page.',
       rows: 6, cols: 12, step: 0.01,
       data: buildTable(6, 12, (r, c) => +(1.05 + (r / 5) * 0.45 + (c / 11) * 0.25).toFixed(3))
     },
     {
       id: 't2', category: 'IGNITION', title: 'Base ignition timing by load and RPM (DEMO)', unit: 'deg BTDC',
-      about: 'Base spark advance before any correction, by RPM (columns) and load bin (rows). Demo data only.',
+      about: 'Base spark advance before any correction, by engine speed (rows, rpm) and engine load (columns, %). Demo data only.',
       rows: 6, cols: 12, step: 0.5,
-      data: buildTable(6, 12, (r, c) => +(32 - r * 4.2 + c * 0.9).toFixed(1))
+      data: buildTable(6, 12, (r, c) => +(22 + r * 2.5 - c * 1.5).toFixed(1))
     }
   ];
+  // Demo axis breakpoints; same orientation as the real editor (rpm down, load across).
+  const RPM_AXIS = [800, 1600, 2800, 4000, 5200, 6400];
+  const LOAD_AXIS = [10, 15, 20, 30, 40, 50, 55, 60, 70, 80, 90, 100];
   tables.forEach(t => { t.original = t.data.map(row => row.slice()); });
   let curTableIdx = 0;
   let sel = { r0: 0, c0: 0, r1: 0, c1: 0 };
@@ -753,9 +757,13 @@
     const contrast = +document.getElementById('heatContrast').value;
     const showMode = document.getElementById('showMode').value;
     const grid = document.getElementById('heatgrid');
-    grid.style.gridTemplateColumns = `repeat(${t.cols}, 1fr)`;
+    grid.style.gridTemplateColumns = `auto repeat(${t.cols}, 1fr)`;
     grid.innerHTML = '';
+    const axisCell = (text) => { const d = document.createElement('div'); d.className = 'haxis'; d.textContent = text; grid.appendChild(d); };
+    axisCell('rpm \\ load %');
+    LOAD_AXIS.forEach(axisCell);
     for (let r = 0; r < t.rows; r++) {
+      axisCell(RPM_AXIS[r]);
       for (let c = 0; c < t.cols; c++) {
         const v = t.data[r][c];
         const cell = document.createElement('div');
@@ -794,7 +802,7 @@
     if (view === '2d') {
       wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:${w}px; height:${h}px;">
         <polyline points="${pts}" fill="none" stroke="var(--accent-light)" stroke-width="2"/>
-      </svg><div class="mutetext">2D graph of row ${r0 + 1} - sandbox demo. Real app plots any row/column.</div>`;
+      </svg><div class="mutetext">2D graph at ${RPM_AXIS[r0]} rpm, across engine load - sandbox demo. Real app plots any row/column.</div>`;
     } else {
       wrap.innerHTML = `<div class="mutetext">3D surface view isn't rendered in this browser sandbox. The real app shows a rotatable 3D surface of the whole table here.</div>`;
     }
