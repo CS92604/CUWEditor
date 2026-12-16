@@ -57,26 +57,22 @@
   <div class="card">
     <h2>Current state</h2>
     <p>
-      Deeply confirmed on exactly one platform: the <strong>Lexus IS300</strong> (2JZ-GE,
-      NEC/Renesas V850 CPU inside the Gen 1 Denso ECU). Every table this app can confidently name
-      and edit for that car was reverse-engineered from a real IS300 calibration, byte by byte -
-      <a href="index.html#video">watch the demo video</a> to see it at work.
+      CUWEditor works with Toyota <code>.cuw</code> files and has been tested on 15 various Toyotas.
+      The auto table finder and library matcher run on any loaded file, regardless of CPU or
+      calibration ID.
     </p>
     <p>
-      Beyond the IS300, the app's auto table finder and library matcher already run on any loaded
-      <code>.cuw</code>, regardless of CPU or calibration ID - they just can't promise a table's
-      name or scale is correct for a different chassis until it's been checked against a real file
-      from that car. Right now, that means every other 2JZ chassis is untested, not unsupported in
-      principle.
+      Named tables are most complete on the <strong>Lexus IS300</strong> (2JZ-GE, NEC/Renesas V850
+      CPU inside the Gen 1 Denso ECU), reverse-engineered from a real IS300 calibration byte by byte -
+      <a href="index.html#video">watch the demo video</a> to see it at work.
     </p>
   </div>
 
   <div class="card">
-    <h2>Goal right now: every specific 2JZ chassis</h2>
+    <h2>Goal right now: named tables for every 2JZ chassis</h2>
     <p>
-      The immediate goal is full, confirmed support for each 2JZ chassis individually - Supra,
-      Aristo, Chaser, Cresta, Mark II, Soarer, and the rest - not just "probably works because it's
-      the same engine family." Each one needs its own real <code>.cuw</code> to check table
+      The immediate goal is a full set of named tables for each 2JZ chassis individually - Supra,
+      Aristo, Chaser, Cresta, Mark II, Soarer, and the rest. Each one needs its own real <code>.cuw</code> to check table
       addresses, scales, and CAL IDs against, the same way the IS300 was confirmed. See the
       <a href="support.html">Support</a> page - submitting a <code>.cuw</code> from any of these is
       exactly what closes this gap, chassis by chassis.
@@ -104,8 +100,7 @@
       <strong>2ZZ-GE</strong>, with more to follow from there.
     </p>
     <div class="note amber">
-      This is a direction, not a committed timeline. Nothing about these future engines is
-      confirmed, scoped, or started - they aren't on the list because support is close, they're on
+      This is a direction, not a committed timeline. Named tables for these engines are not scoped or started - they aren't on the list because they are close, they're on
       the list because they're next after 2JZ is actually finished.
     </div>
   </div>

@@ -111,8 +111,7 @@ what counts.
 
 ## Where it stands
 
-Fully reverse-engineered, table by table, on one car so far: the **Lexus IS300**
-(2JZ-GE, Gen 1 Denso ECU). Next up is the rest of the 2JZ family - Supra, Aristo,
+Works with Toyota `.cuw` files and has been tested on 15 various Toyotas. Tables are fully named, one by one, for the **Lexus IS300** (2JZ-GE, Gen 1 Denso ECU). Next up for named tables is the rest of the 2JZ family - Supra, Aristo,
 Chaser, Cresta, Mark II, Soarer - then other Toyota engine families running the same
 generation of ECU. Details on [Roadmap](https://cuweditor.shop/roadmap.html).
 
