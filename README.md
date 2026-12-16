@@ -86,7 +86,7 @@ get the `.cuw` matched to your vehicle/CAL ID.
 
 ## Pricing
 
-CUWEditor is a **Windows desktop app** - no account, no subscription.
+CUWEditor is a **Windows desktop app** - no account, no subscription. Activation needs internet and lasts 24 hours, then you enter your key again.
 It opens, edits, and exports your own real `.cuw` files. There is no trial
 download - [watch the demo video](https://youtu.be/LPIzgVnDkFo) instead.
 
@@ -96,9 +96,8 @@ own purchase. There's no automated checkout yet: email
 is available over email too. See [Buy](https://cuweditor.shop/buy.html)
 for details.
 
-<sub>Discount: send a real `.cuw` from any Toyota or Lexus running a first-generation
-(Gen 1) Denso ECU - 1JZ/2JZ (any variant) is the current focus, but any other Gen 1
-Denso ECU car counts too - **before** buying and you get a discount on your license.
+<sub>Discount: send a real `.cuw` from any Toyota or Lexus - 1JZ/2JZ (any variant) is the current focus, but any
+other Toyota or Lexus counts too - **before** buying and you get a discount on your license.
 Submission has to come in before the purchase - there's no retroactive discount for
 buying first. See [Support](https://cuweditor.shop/support.html).</sub>
 
@@ -111,9 +110,8 @@ what counts.
 
 ## Where it stands
 
-Works with Toyota `.cuw` files and has been tested on 15 various Toyotas. Tables are fully named, one by one, for the **Lexus IS300** (2JZ-GE, Gen 1 Denso ECU). Next up for named tables is the rest of the 2JZ family - Supra, Aristo,
-Chaser, Cresta, Mark II, Soarer - then other Toyota engine families running the same
-generation of ECU. Details on [Roadmap](https://cuweditor.shop/roadmap.html).
+Works with Toyota `.cuw` files and has been tested on 15 various Toyotas. Tables are fully named, one by one, for the **Lexus IS300** (2JZ-GE). Next up for named tables is the rest of the 2JZ family - Supra, Aristo,
+Chaser, Cresta, Mark II, Soarer - then other Toyota engine families. Details on [Roadmap](https://cuweditor.shop/roadmap.html).
 
 ## In this repo
 

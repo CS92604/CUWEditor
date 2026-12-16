@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to Tune a 2JZ-GE or IS300 ECU - CUWEditor Setup & Workflow</title>
-<meta name="description" content="Step-by-step: the J2534 cable, Techstream, TIS, and CUWEditor workflow for editing and reflashing a Gen 1 Denso ECU on an IS300 or any 2JZ - no standalone ECU needed.">
+<title>How to Tune a Toyota or Lexus Stock ECU - CUWEditor Setup &amp; Workflow</title>
+<meta name="description" content="Step by step: J2534 cable, Techstream, TIS and CUWEditor for editing and reflashing a stock Toyota or Lexus ECU. No standalone ECU needed.">
 <link rel="canonical" href="https://cuweditor.shop/how-to.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CUWEditor">
-<meta property="og:title" content="How to Tune a 2JZ-GE or IS300 ECU - CUWEditor Setup & Workflow">
-<meta property="og:description" content="The full J2534/Techstream/TIS/CUWEditor workflow for editing a Gen 1 Denso ECU, step by step.">
+<meta property="og:title" content="How to Tune a Toyota or Lexus Stock ECU - CUWEditor Setup &amp; Workflow">
+<meta property="og:description" content="Step by step: J2534 cable, Techstream, TIS and CUWEditor for editing and reflashing a stock Toyota or Lexus ECU. No standalone ECU needed.">
 <meta property="og:url" content="https://cuweditor.shop/how-to.html">
 <meta property="og:image" content="https://cuweditor.shop/assets/screens/overview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How to Tune a 2JZ-GE or IS300 ECU - CUWEditor">
+<meta name="twitter:title" content="How to Tune a Toyota or Lexus Stock ECU - CUWEditor Setup &amp; Workflow">
 <meta name="twitter:image" content="https://cuweditor.shop/assets/screens/overview.jpg">
 <meta name="theme-color" content="#2563eb">
 <link rel="icon" href="assets/favicon.ico">
@@ -62,9 +62,7 @@
        can work, but use caution: cheap clones have been reported to drop connection or misreport
        status mid-write, which is the worst time for that to happen on a live ECU flash.</p>
     <p class="mute">The developer has personally only been able to get a knockoff, and it's worked
-       fine so far - but that's one unit, not a guarantee. Know the risk going in: either have a
-       backup ECU on hand, or go in understanding what a dropped connection mid-write on a clone
-       cable could cost you.</p>
+       fine so far - but that's one unit, not a guarantee. A spare ECU is not needed.</p>
     <p><a href="https://tactrix.com/" target="_blank" rel="noopener">Tactrix OpenPort 2.0 (official store)</a></p>
 
     <h3>2. Toyota Techstream + Calibration Update Wizard</h3>
@@ -96,7 +94,7 @@
        for the access either way.</p>
 
     <h3>5. CUWEditor itself</h3>
-    <p>A Windows desktop app - no account. See <a href="buy.html">Buy</a> for how to
+    <p>A Windows desktop app - no account. Activation needs internet and lasts 24 hours, then you enter your key again. See <a href="buy.html">Buy</a> for how to
        get it.</p>
   </div>
 
@@ -122,8 +120,8 @@
     <p>5. Load that exported <code>.cuw</code> into the Calibration Update Wizard (Cuw.exe) and
        flash it to the car exactly like you would a stock Toyota calibration update.</p>
     <p class="mute">Undo/redo, the raw hex view, and the detected-table list are all there to check
-       your edits before you export - use them. Nothing here has been proven safe on real
-       hardware; verify carefully before flashing.</p>
+       your edits before you export - use them. The app has been tested on
+       15 Toyotas, but not every table or tune, so check your edits before flashing.</p>
   </div>
 
   <div class="card">

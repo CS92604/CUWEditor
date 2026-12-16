@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CUWEditor">
 <meta property="og:title" content="Demo Video - IS300 / 2JZ-GE Calibration Editor | CUWEditor">
-<meta property="og:description" content="Try CUWEditor's table, presets, DTC, and hex-view screens in your browser with sample IS300/2JZ-GE data.">
+<meta property="og:description" content="Watch CUWEditor edit tables, apply a preset and export, plus real screenshots of every screen.">
 <meta property="og:url" content="https://cuweditor.shop/sandbox.html">
 <meta property="og:image" content="https://cuweditor.shop/assets/screens/tables.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -200,7 +200,6 @@
           </div>
           <div class="cuwbar-spacer"></div>
           <div class="ctrlbox" title="Loaded file / CAL ID (demo, redacted here same as in real screenshots)"></div>
-          <button class="smallbtn" onclick="toast('Sandbox demo - the real list shows every CUW you have confirmed table names for.')">&#x25A2; Confirmed CUWs</button>
           <button class="smallbtn" onclick="toast('Sandbox demo - the real app opens an in-app walkthrough here.')">? How to use</button>
           <button class="iconbtn" onclick="toast('Sandbox demo - nothing to configure here.')">&#9881;</button>
           <div class="switchrow"><div class="switch" id="motionSwitch" title="Toggle backdrop motion"><div class="knob"></div></div>Motion</div>
@@ -292,7 +291,7 @@
             <span><span class="dot"></span>Image sum 0xAA55 OK</span>
             <span id="editedCount">0 byte(s) edited</span>
             <div class="switchrow"><div class="switch on" id="fixChecksumSwitch"><div class="knob"></div></div>Fix image checksum on export</div>
-            <span class="warn">The wizard does not check the image sum; whether the ECU does is unproven. Never flash an edited file to your only ECU.</span>
+            <span class="warn">The wizard does not check the image sum; whether the ECU does is unproven.</span>
           </div>
           <div class="subtabrow" id="subtabrow">
             <button class="btn primary" data-sub="hex">Hex</button>
@@ -499,7 +498,7 @@
         <div class="sect" style="margin-top:0;">Tables</div>
         <ul>
           <li>Confirmed, named tables for the Lexus IS300 (2JZ-GE)</li>
-          <li>Auto table finder + library matcher for any Gen 1 Denso ECU file</li>
+          <li>Auto table finder + library matcher for other Toyota/Lexus <code>.cuw</code> files</li>
           <li>Value grids, heatmaps, and 2D/3D graphs</li>
           <li>Undo/redo</li>
         </ul>
