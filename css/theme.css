@@ -259,3 +259,7 @@ footer {
     font-size: 12.5px;
     text-align: center;
 }
+
+details.drop { margin-top: 12px; }
+details.drop > summary { cursor: pointer; font-weight: 600; color: var(--beige); }
+details.card.drop .appwin { margin-top: 12px; }

@@ -7,7 +7,6 @@
 
   [**Watch the demo**](https://youtu.be/LPIzgVnDkFo) &nbsp;·&nbsp;
   [**Live site**](https://cuweditor.shop/) &nbsp;·&nbsp;
-  [**Try the demo**](https://cuweditor.shop/sandbox.html) &nbsp;·&nbsp;
   [**Buy**](https://cuweditor.shop/buy.html)
 </div>
 
@@ -89,7 +88,7 @@ get the `.cuw` matched to your vehicle/CAL ID.
 
 CUWEditor is a **Windows desktop app** - no account, no subscription.
 It opens, edits, and exports your own real `.cuw` files. There is no trial
-download - try the [sandbox](https://cuweditor.shop/sandbox.html) instead.
+download - [watch the demo video](https://youtu.be/LPIzgVnDkFo) instead.
 
 <s>$120</s> **$50**, one time, per car (one set of CAL IDs) - a new car needs its
 own purchase. There's no automated checkout yet: email
